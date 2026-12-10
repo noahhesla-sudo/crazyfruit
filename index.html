@@ -5,85 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crazy Fruit – kommer snart</title>
 <meta name="description" content="Crazy Fruit fra Nordre Sand Hovedgard ved Randsfjorden. Nettsiden kommer snart.">
-<meta name="theme-color" content="#6e0a27">
+<meta name="theme-color" content="#183200">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://crazyfruit.no/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crazyfruit.no/">
 <meta property="og:title" content="Crazy Fruit – kommer snart">
 <meta property="og:description" content="Fra bringebærfeltene og epletrærne på Nordre Sand Hovedgard ved Randsfjorden.">
+<meta property="og:image" content="https://crazyfruit.no/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="nb_NO">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/bagelfatone.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face{font-family:"Bagel Fat One";src:url(fonts/bagelfatone.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
   :root{
-    --wine:#6e0a27;
-    --berry:#b3123f;
-    --pink:#ff6b8f;
-    --cream:#fbf5ee;
-    --apple:#f2c14e;
-    --leaf:#7fbf7a;
+    --night:#183200;   /* bakgrunn */
+    --forest:#2C5500;  /* sirkelen i logoen */
+    --apple:#5BB34A;   /* eplegrønn */
+    --sky:#DDF1FF;     /* lyseblå skrift */
+    --ink:#0b1600;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--wine);color:var(--cream);
+  body{font-family:Inter,system-ui,sans-serif;background:var(--night);color:var(--sky);
        min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit}
 
   /* ---------- Hero ---------- */
-  .hero{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;
-        padding:6vh 4vw 4vh;min-height:88vh}
-  .word{font-family:"Bagel Fat One","Arial Black",Impact,sans-serif;font-weight:400;
-        line-height:.82;margin:0;letter-spacing:-.02em;user-select:none;
-        font-size:clamp(96px,23vw,380px)}
-  .word .line{display:flex;white-space:nowrap}
-  .word .line:last-child{justify-content:flex-end;margin-top:-.04em}
-  .word span{display:inline-block;transform:rotate(var(--r,0deg)) translateY(var(--y,0));
-             transition:transform .35s cubic-bezier(.3,1.8,.4,1);
-             animation:pop .9s cubic-bezier(.3,1.6,.4,1) backwards;animation-delay:var(--d,0s)}
-  .word span:hover{transform:rotate(calc(var(--r,0deg) * -2)) translateY(-.08em) scale(1.06)}
-  .crazy span{color:var(--cream);text-shadow:.045em .045em 0 var(--berry)}
-  .fruit span{color:var(--pink);text-shadow:.045em .045em 0 #3a0414}
-  @keyframes pop{from{opacity:0;transform:translateY(.5em) rotate(0) scale(.6)}}
+  .hero{flex:1;position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+        align-items:center;gap:4vw;padding:5vh 6vw 6vh;min-height:88vh;max-width:1500px;margin:0 auto;width:100%}
+  .stage{position:relative;justify-self:center;width:min(100%,74vh)}
+  .logo{display:block;width:100%;height:auto;overflow:visible}
 
-  /* Klistremerke som roterer */
-  .badge{position:absolute;width:clamp(120px,17vw,240px);aspect-ratio:1;
-         left:50%;top:50%;transform:translate(-30%,-55%);z-index:2;
-         animation:fadein .6s 1s both}
-  .badge .ring{width:100%;height:100%;animation:spin 16s linear infinite}
-  .badge .ring text{font:600 11.5px Inter,sans-serif;letter-spacing:.28em;fill:var(--wine);text-transform:uppercase}
-  .badge .core{position:absolute;inset:22%;display:grid;place-items:center}
-  .badge .core svg{width:70%;animation:bob 3.5s ease-in-out infinite}
+  /* sirkelen vokser fram */
+  .disc{transform-box:fill-box;transform-origin:center;animation:grow .8s cubic-bezier(.3,1.5,.5,1) backwards}
+  /* figuren hopper inn og vugger */
+  .mascot{transform-box:fill-box;transform-origin:50% 100%;
+          animation:drop .9s .25s cubic-bezier(.3,1.6,.45,1) backwards, sway 4.5s 1.4s ease-in-out infinite}
+  /* bokstavene spretter inn én og én */
+  .l{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.8,.4,1);
+     animation:pop .7s cubic-bezier(.3,1.7,.4,1) backwards;animation-delay:var(--d)}
+  .l:hover{transform:rotate(var(--r)) translateY(-6%) scale(1.08)}
+  @keyframes grow{from{transform:scale(.2);opacity:0}}
+  @keyframes drop{from{transform:translateY(-40%) rotate(-12deg);opacity:0}}
+  @keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}65%{transform:rotate(2.5deg) translateY(-1.5%)}}
+  @keyframes pop{from{transform:translateY(40%) scale(.5);opacity:0}}
+
+  /* klistremerke som roterer */
+  .badge{position:absolute;width:30%;aspect-ratio:1;right:-6%;top:-2%;z-index:2;animation:fadein .6s 1.1s backwards}
+  .badge .ring{width:100%;height:100%;animation:spin 18s linear infinite}
+  .badge .ring text{font:700 15px Inter,sans-serif;letter-spacing:.12em;fill:var(--ink);text-transform:uppercase}
+  .badge .star{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,3vw,40px);color:var(--forest)}
   @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes bob{50%{transform:translateY(-6%) rotate(-8deg)}}
-  @keyframes fadein{from{opacity:0;transform:translate(-30%,-55%) scale(.5) rotate(-40deg)}}
+  @keyframes fadein{from{opacity:0;transform:scale(.4) rotate(-50deg)}}
 
-  .below{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
-         margin-top:4vh;animation:fadein2 .8s .9s both}
-  .below p{margin:0;max-width:360px;font-size:17px;line-height:1.55;opacity:.88}
-  @keyframes fadein2{from{opacity:0;transform:translateY(12px)}}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;text-decoration:none;
-       font-weight:600;background:var(--cream);color:var(--wine);transition:transform .2s}
-  .btn:hover{transform:rotate(-3deg) scale(1.04)}
+  .copy{animation:rise .8s .9s backwards}
+  .eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+           color:var(--apple);margin:0 0 22px}
+  .copy h1{font-weight:900;font-size:clamp(44px,6.2vw,96px);line-height:.92;letter-spacing:-.045em;margin:0 0 26px}
+  .copy h1 em{font-style:normal;color:var(--apple)}
+  .copy p{margin:0 0 34px;max-width:420px;font-size:18px;line-height:1.55;opacity:.85}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;text-decoration:none;
+       font-weight:700;background:var(--sky);color:var(--night);transition:transform .2s,background .2s}
+  .btn:hover{transform:rotate(-3deg) scale(1.04);background:#fff}
   .btn:focus-visible{outline:3px solid var(--apple);outline-offset:3px}
 
-  /* Løpebånd */
-  .marquee{background:var(--pink);color:var(--wine);overflow:hidden;transform:rotate(-1.5deg);
-           margin:0 -2vw;padding:14px 0;border-block:3px solid var(--wine)}
-  .marquee .track{display:flex;width:max-content;animation:scroll 28s linear infinite}
-  .marquee span{font-family:"Bagel Fat One","Arial Black",sans-serif;font-size:clamp(22px,3vw,34px);
-                padding:0 .6em;white-space:nowrap}
-  .marquee i{font-style:normal;color:var(--cream)}
+  /* løpebånd */
+  .marquee{background:var(--apple);color:var(--ink);overflow:hidden;transform:rotate(-1.5deg);
+           margin:0 -2vw;padding:14px 0;border-block:3px solid var(--ink)}
+  .marquee .track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+  .marquee span{font-weight:900;letter-spacing:-.02em;font-size:clamp(22px,3vw,36px);padding:0 .6em;white-space:nowrap}
+  .marquee i{font-style:normal;color:var(--sky)}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
-  footer{padding:28px 4vw;text-align:center;font-size:13px;opacity:.7}
+  footer{padding:30px 6vw;text-align:center;font-size:13px;opacity:.7}
 
-  @media (max-width:700px){
-    .word{font-size:31vw}
-    .badge{left:auto;right:5vw;top:5vh;width:34vw;transform:rotate(12deg)}
-    @keyframes fadein{from{opacity:0;transform:scale(.5) rotate(-40deg)}}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:3vh;padding:4vh 7vw 6vh;text-align:center}
+    .stage{width:min(88vw,62vh)}
+    .copy p{margin-inline:auto}
+    .badge{width:32%;right:-4%}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -92,34 +98,21 @@
 </head>
 <body>
 <main class="hero">
-  <h1 class="word" aria-label="Crazy Fruit">
-    <div class="line crazy" aria-hidden="true">
-      <span style="--r:-6deg;--d:.00s">C</span><span style="--r:4deg;--y:.03em;--d:.05s">r</span><span style="--r:-3deg;--d:.10s">a</span><span style="--r:7deg;--y:-.02em;--d:.15s">z</span><span style="--r:-5deg;--y:.04em;--d:.20s">y</span>
-    </div>
-    <div class="line fruit" aria-hidden="true">
-      <span style="--r:5deg;--d:.30s">F</span><span style="--r:-7deg;--y:.04em;--d:.35s">r</span><span style="--r:3deg;--y:-.03em;--d:.40s">u</span><span style="--r:-4deg;--d:.45s">i</span><span style="--r:8deg;--y:.02em;--d:.50s">t</span>
-    </div>
-  </h1>
-
-  <div class="badge" aria-hidden="true">
-    <svg class="ring" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="98" fill="#f2c14e"/>
-      <defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-      <text><textPath href="#c">Kommer snart · Kommer snart · Kommer snart ·</textPath></text>
-    </svg>
-    <div class="core">
-      <svg viewBox="0 0 100 100">
-        <g fill="#b3123f">
-          <circle cx="38" cy="42" r="10"/><circle cx="56" cy="40" r="10"/><circle cx="72" cy="46" r="9"/>
-          <circle cx="32" cy="60" r="10"/><circle cx="50" cy="58" r="10"/><circle cx="67" cy="62" r="10"/>
-          <circle cx="42" cy="76" r="10"/><circle cx="60" cy="77" r="9"/><circle cx="51" cy="91" r="7"/>
-        </g>
-        <path d="M54 32c-4-12-16-17-28-14 8 7 17 11 28 14zm0 0c6-10 18-13 30-9-9 6-19 9-30 9z" fill="#2f5d3a"/>
+  <div class="stage">
+    <svg class="logo" viewBox="0 0 531.66 587.74" role="img" aria-labelledby="logo-t"><title id="logo-t">Crazy Fruit</title><g class="disc"><circle fill="#2C5500" cx="267.98" cy="224.98" r="224.98"/></g><g class="mascot"><path fill="#5BB34A" d="M358.37,103.73c0,0,40.63-10.23,41.21-8.42L390,117.5l-3.5,8.5c0,0-41.24,10.56-41.29,11.35 c0.27-3.77,1.53-9.63,4.16-15.35C353.42,113.2,358.37,103.73,358.37,103.73z"/><rect x="314.88" y="248.1" transform="matrix(0.9814 -0.192 0.192 0.9814 -45.7935 66.3496)" fill="#5BB34A" width="9.11" height="42.69"/><rect x="192.98" y="264.9" transform="matrix(0.1713 -0.9852 0.9852 0.1713 -87.9332 434.3527)" fill="#5BB34A" width="42.53" height="9.11"/><path fill="#5BB34A" d="M389.83,223.3l-7.83-8.79l-5.44,4.85l7.83,8.79L389.83,223.3z M377.14,236.94l12.02-8.2l-4.1-6.02 l-12.02,8.2L377.14,236.94z M359.53,220.82l12.75,15.43l5.62-4.64l-12.75-15.43L359.53,220.82z M386.4,190.16l-26.6,25.71l5.06,5.24 l26.6-25.71L386.4,190.16z M351,188.3l37.16,8.04l1.54-7.12l-37.16-8.04L351,188.3z M387.11,225.73l2.05,3.01l3.43-2.34l-2.76-3.1 L387.11,225.73z M375.09,233.93l-2.81,2.32l2.12,2.56l2.74-1.87L375.09,233.93z M362.34,218.49l-2.53-2.62l-2.42,2.34l2.15,2.6 L362.34,218.49z M388.94,192.78l2.53,2.62l4.9-4.74l-6.66-1.44L388.94,192.78z"/><ellipse fill="#5BB34A" cx="265.7" cy="203.87" rx="94.27" ry="64.67"/><path d="M257.76,244.25c18.96,0.41,28.48-22.88,30.04-33.01l-29.04,0.38l-28.33,1.26C231.29,220.59,242.37,243.92,257.76,244.25z"/><polygon fill="#5BB34A" points="262.37,220.81 261.56,210.95 273.56,210.11 273.3,220.81 "/><ellipse cx="318.98" cy="190.66" rx="20.04" ry="22.32"/><ellipse cx="201.94" cy="197.49" rx="18.67" ry="20.95"/><ellipse fill="#5BB34A" cx="206.49" cy="189.75" rx="5.92" ry="6.83"/><ellipse fill="#5BB34A" cx="313.98" cy="199.77" rx="5.92" ry="6.83"/><rect x="314.44" y="248.1" transform="matrix(0.9814 -0.192 0.192 0.9814 -45.7931 66.3496)" fill="#5BB34A" width="10" height="42.69"/><rect x="192.98" y="264.45" transform="matrix(0.1713 -0.9852 0.9852 0.1713 -87.9312 434.3512)" fill="#5BB34A" width="42.53" height="10"/><path fill="#5BB34A" d="M390.1,223.07l-7.83-8.79l-5.97,5.32l7.83,8.79L390.1,223.07z M377.34,237.23l12.02-8.2l-4.51-6.61 l-12.02,8.2L377.34,237.23z M359.26,221.04l12.75,15.43l6.17-5.1l-12.75-15.43L359.26,221.04z M386.16,189.91l-26.6,25.71l5.56,5.75 l26.6-25.71L386.16,189.91z M350.93,188.65l37.16,8.04l1.69-7.82l-37.16-8.04L350.93,188.65z M387.11,225.73l2.25,3.3l3.76-2.57 l-3.03-3.4L387.11,225.73z M375.09,233.93l-3.08,2.55l2.32,2.81l3.01-2.05L375.09,233.93z M362.34,218.49l-2.78-2.88l-2.66,2.57 l2.36,2.85L362.34,218.49z M388.94,192.78l2.78,2.88l5.38-5.2l-7.32-1.58L388.94,192.78z"/><ellipse fill="#5BB34A" cx="265.7" cy="202.5" rx="94.27" ry="66.04"/><path d="M262.7,255.77c20.98,0.08,32.06-32.4,34.03-46.46l-32.16,1.27l-31.39,2.47C233.94,223.71,245.67,255.71,262.7,255.77z"/><polygon fill="#5BB34A" points="265.68,215.66 264.95,210.18 278.77,209.71 278.54,216.24 "/><polygon fill="#5BB34A" points="248.71,215.41 247.52,210.69 261.23,208.95 261.56,214.68 "/><ellipse transform="matrix(0.9556 -0.2947 0.2947 0.9556 -41.4626 104.7124)" fill="#FFFFFF" cx="326.73" cy="189.94" rx="18.67" ry="24.59"/><ellipse fill="#FFFFFF" cx="200.95" cy="201.14" rx="18.22" ry="24.14"/><ellipse transform="matrix(0.8307 -0.5567 0.5567 0.8307 -44.9215 214.8463)" cx="330.8" cy="181.29" rx="4.72" ry="8.28"/><ellipse transform="matrix(0.9221 -0.387 0.387 0.9221 -65.6166 91.4802)" cx="194.34" cy="208.67" rx="4.68" ry="8.52"/><path d="M304.56,319.28l66.56,7.55c0.08-5.71,0.58-17.26-6.53-25.83c-5.13-6.18-15.18-10.82-27.66-10.62 C307.13,290.88,304.68,311.24,304.56,319.28z"/><path d="M227.5,319.28l-66.56,7.55c-0.08-5.71-0.58-17.26,6.53-25.83c5.13-6.18,15.18-10.82,27.66-10.62 C224.94,290.88,227.39,311.24,227.5,319.28z"/><polygon points="355.42,257.61 302.59,274.44 312.61,307.7 344.51,294.93 "/><polygon points="176.65,257.61 229.48,274.44 219.46,307.7 187.56,294.93 "/><rect x="131.41" y="153" transform="matrix(0.9971 -0.076 0.076 0.9971 -11.3443 18.9472)" width="223.65" height="11"/><path d="M256.75,82.42c-65.62,14-71.13,53.67-74.02,76.58l155-11.48c0-43.72-20.14-63.02-51.73-63.02L256.75,82.42z"/></g><g class="letters"><g class="l" style="--d:0.35s;--r:-4deg"><path fill="#DDF1FF" d="M66.6,413.66c8.65,0,15.47-1.73,20.46-5.18c4.99-3.46,7.71-8.38,8.18-14.76 c-0.47-6.28-3.25-11.15-8.32-14.61c-4.99-3.56-11.76-5.34-20.32-5.34c-9.41,0-16.84,1.78-22.29,5.34s-8.18,8.43-8.18,14.61 c0,6.18,2.73,11.05,8.18,14.61S57.19,413.66,66.6,413.66z M97.64,393.87l33.16,17.91c-5.08,11.52-13.17,20.37-24.27,26.54 c-11.01,6.07-24.32,9.11-39.93,9.11c-13.55,0-25.35-2.15-35.42-6.44c-9.97-4.4-17.68-10.63-23.14-18.69 C2.68,414.24,0,404.71,0,393.72s2.68-20.52,8.04-28.59c5.46-8.06,13.17-14.24,23.14-18.53c10.06-4.4,21.87-6.6,35.42-6.6 c15.8,0,29.21,3.09,40.21,9.27s19,15.08,23.99,26.7L97.64,393.87z"/></g><g class="l" style="--d:0.41s;--r:3deg"><path fill="#DDF1FF" d="M205.12,363.4c8.18,0,14.34,2.88,18.48,8.64c4.14,5.65,6.21,14.08,6.21,25.29c0,2.2-0.05,3.87-0.14,5.03 l-35.98,19.48c1.32-6.07,1.98-10.94,1.98-14.61c0-8.38-2.82-12.57-8.47-12.57c-8.56,0-12.93,10-13.12,30v20.89h-34.85v-80.26h34.85 v39.58c1.22-13.72,4.42-24.03,9.59-30.94C188.94,366.91,196.09,363.4,205.12,363.4z"/></g><g class="l" style="--d:0.47s;--r:-2deg"><path fill="#DDF1FF" d="M280.71,426.86c4.42,0,7.81-0.52,10.16-1.57c2.45-1.15,3.67-2.77,3.67-4.87c0-1.99-1.22-3.56-3.67-4.71 c-2.35-1.15-5.74-1.73-10.16-1.73s-7.81,0.58-10.16,1.73c-2.35,1.05-3.53,2.62-3.53,4.71s1.18,3.72,3.53,4.87 C272.9,426.33,276.29,426.86,280.71,426.86z M280.29,391.68c-3.29,0-6.07,0.73-8.32,2.2c-2.16,1.47-3.67,3.56-4.52,6.28h0.85 c7.9,0,13.97,1.31,18.2,3.93c4.33,2.62,7.01,6.6,8.04,11.94v-8.32c0-5.03-1.27-8.95-3.81-11.78 C288.19,393.09,284.71,391.68,280.29,391.68z M280.29,363.4c15.71,0,27.8,3.87,36.26,11.62c8.56,7.64,12.84,18.53,12.84,32.67v37.85 h-34.85v-19.32c-1.22,6.81-4.75,12.04-10.58,15.71c-5.74,3.66-13.4,5.5-23,5.5c-9.5,0-16.74-1.78-21.73-5.34 c-4.99-3.66-7.48-8.9-7.48-15.71c0-7.54,2.96-13.61,8.89-18.22c5.93-4.71,13.92-7.33,23.99-7.85l-29.91-16.18 c3.76-6.49,9.64-11.57,17.64-15.24C260.35,365.24,269.66,363.4,280.29,363.4z"/></g><g class="l" style="--d:0.53s;--r:5deg"><polygon fill="#DDF1FF" points="421.7,400.31 374.44,418.22 421.84,418.22 421.84,445.55 337.89,445.55 337.89,410.52 385.16,392.62 338.31,392.62 338.31,365.29 421.7,365.29 "/></g><g class="l" style="--d:0.59s;--r:-3deg"><path fill="#DDF1FF" d="M493.56,365.29h38.1l-22.99,56.74c-5.83,14.35-11.93,27.38-17.67,35.97c0,0,0,0-52.5,0.02 c22.5,0,29.38-25.51,29.38-25.51h-15.24l-27.37-67.23h38.1l15.1,40.99L493.56,365.29z"/></g><g class="l" style="--d:0.65s;--r:4deg"><polygon fill="#DDF1FF" points="144.43,482.01 144.43,514.52 84.47,514.52 84.47,533.05 135.55,533.05 135.55,551.9 84.47,551.9 84.47,585.67 48.49,585.67 48.49,482.01 "/></g><g class="l" style="--d:0.71s;--r:-5deg"><path fill="#DDF1FF" d="M219.21,480.09c8.18,0,14.34,2.88,18.48,8.64c4.14,5.65,6.21,14.08,6.21,25.29c0,2.2-0.05,3.87-0.14,5.03 l-35.98,19.48c1.32-6.07,1.98-10.94,1.98-14.61c0-8.38-2.82-12.57-8.47-12.57c-8.56,0-12.93,10-13.12,30v20.89h-34.85v-80.26h34.85 v39.58c1.22-13.72,4.42-24.03,9.59-30.94C203.03,483.6,210.18,480.09,219.21,480.09z"/></g><g class="l" style="--d:0.77s;--r:2deg"><path fill="#DDF1FF" d="M312.39,481.98h34.85v80.26h-34.85v-37.07c-0.75,12.15-3.95,21.68-9.59,28.59 c-5.55,6.91-12.93,10.37-22.15,10.37c-9.69,0-17.35-3.98-23-11.94c-5.55-7.96-8.32-18.85-8.32-32.67v-37.54h34.85v30.31 c0,6.6,1.22,11.68,3.67,15.24c2.54,3.56,6.02,5.34,10.44,5.34s7.85-1.78,10.3-5.34c2.54-3.56,3.81-8.64,3.81-15.24V481.98z"/></g><g class="l" style="--d:0.83s;--r:-3deg"><path fill="#DDF1FF" d="M358.21,481.98h34.85v80.26h-34.85V481.98z M356.09,465.01h39.08v8.14h-39.08V465.01z"/></g><g class="l" style="--d:0.89s;--r:5deg"><path fill="#DDF1FF" d="M480.79,581.77c-3.29,1.88-7.53,3.35-12.7,4.4s-10.44,1.57-15.8,1.57c-12.7,0-22.15-3.25-28.36-9.74 s-9.31-16.34-9.31-29.53v-18.16H399.8v-24.03h0.14c7.43,0,12.65-1.57,15.66-4.71s4.52-8.48,4.52-16.02v-8.95h31.46v8.95 c0,5.13-1.03,9.21-3.1,12.25c-1.98,2.93-5.17,5.08-9.59,6.44c-4.42,1.36-10.35,2.04-17.78,2.04h52.49v24.03h-24.13v9.68 c0,5.86,0.8,10.1,2.4,12.72c1.69,2.51,4.42,3.77,8.18,3.77c2.92,0,5.55-0.68,7.9-2.04c2.45-1.36,4.47-3.3,6.07-5.81L480.79,581.77z" /></g></g></svg>
+    <div class="badge" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="98" fill="#DDF1FF"/>
+        <defs><path id="c" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <text><textPath href="#c" textLength="448" lengthAdjust="spacing">Kommer snart · Kommer snart · </textPath></text>
       </svg>
+      <span class="star">✺</span>
     </div>
   </div>
 
-  <div class="below">
+  <div class="copy">
+    <p class="eyebrow">Nordre Sand Hovedgard</p>
+    <h1>Noe <em>sprøtt</em> er på vei.</h1>
     <p>Fra bringebærfeltene og epletrærne på Nordre Sand Hovedgard ved Randsfjorden. Nettsiden kommer snart.</p>
     <a class="btn" href="mailto:post@nordresand.no">post@nordresand.no →</a>
   </div>
