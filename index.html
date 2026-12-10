@@ -5,57 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crazy Fruit – kommer snart</title>
 <meta name="description" content="Crazy Fruit fra Nordre Sand Hovedgard ved Randsfjorden. Nettsiden kommer snart.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#6e0a27">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://crazyfruit.no/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crazyfruit.no/">
+<meta property="og:title" content="Crazy Fruit – kommer snart">
+<meta property="og:description" content="Fra bringebærfeltene og epletrærne på Nordre Sand Hovedgard ved Randsfjorden.">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bagelfatone.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:"Bagel Fat One";src:url(fonts/bagelfatone.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --wine:#6e0a27;
+    --berry:#b3123f;
+    --pink:#ff6b8f;
+    --cream:#fbf5ee;
+    --apple:#f2c14e;
+    --leaf:#7fbf7a;
+  }
   *{box-sizing:border-box}
-  html,body{height:100%}
-  body{margin:0;font-family:Inter,system-ui,sans-serif;background:#6e0a27;color:#fbf5ee;
-       display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  main{flex:1;display:grid;place-items:center;text-align:center;padding:48px 24px;position:relative}
-  .dots{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-  .dots span{position:absolute;border-radius:50%;background:#b3123f;opacity:.55}
-  .inner{position:relative;max-width:640px}
-  .berry{width:96px;height:96px;margin:0 auto 28px;animation:bob 4s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
-  @media (prefers-reduced-motion:reduce){.berry{animation:none}}
-  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.95;
-     font-size:clamp(64px,13vw,148px);margin:0}
-  h1 span{color:#ff6b8f;display:inline-block;transform:rotate(-5deg)}
-  .soon{display:inline-block;margin:28px 0 22px;padding:8px 18px;border-radius:999px;
-        background:#fbf5ee;color:#6e0a27;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
-  p{font-size:18px;line-height:1.6;opacity:.88;margin:0 auto 32px;max-width:480px}
-  a.btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600;
-        color:#fbf5ee;box-shadow:inset 0 0 0 2px rgba(251,245,238,.55)}
-  a.btn:hover{background:rgba(251,245,238,.1)}
-  a{color:#ffd0dc}
-  footer{padding:24px;text-align:center;font-size:13px;opacity:.7}
+  html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--wine);color:var(--cream);
+       min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* ---------- Hero ---------- */
+  .hero{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;
+        padding:6vh 4vw 4vh;min-height:88vh}
+  .word{font-family:"Bagel Fat One","Arial Black",Impact,sans-serif;font-weight:400;
+        line-height:.82;margin:0;letter-spacing:-.02em;user-select:none;
+        font-size:clamp(96px,23vw,380px)}
+  .word .line{display:flex;white-space:nowrap}
+  .word .line:last-child{justify-content:flex-end;margin-top:-.04em}
+  .word span{display:inline-block;transform:rotate(var(--r,0deg)) translateY(var(--y,0));
+             transition:transform .35s cubic-bezier(.3,1.8,.4,1);
+             animation:pop .9s cubic-bezier(.3,1.6,.4,1) backwards;animation-delay:var(--d,0s)}
+  .word span:hover{transform:rotate(calc(var(--r,0deg) * -2)) translateY(-.08em) scale(1.06)}
+  .crazy span{color:var(--cream);text-shadow:.045em .045em 0 var(--berry)}
+  .fruit span{color:var(--pink);text-shadow:.045em .045em 0 #3a0414}
+  @keyframes pop{from{opacity:0;transform:translateY(.5em) rotate(0) scale(.6)}}
+
+  /* Klistremerke som roterer */
+  .badge{position:absolute;width:clamp(120px,17vw,240px);aspect-ratio:1;
+         left:50%;top:50%;transform:translate(-30%,-55%);z-index:2;
+         animation:fadein .6s 1s both}
+  .badge .ring{width:100%;height:100%;animation:spin 16s linear infinite}
+  .badge .ring text{font:600 11.5px Inter,sans-serif;letter-spacing:.28em;fill:var(--wine);text-transform:uppercase}
+  .badge .core{position:absolute;inset:22%;display:grid;place-items:center}
+  .badge .core svg{width:70%;animation:bob 3.5s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes bob{50%{transform:translateY(-6%) rotate(-8deg)}}
+  @keyframes fadein{from{opacity:0;transform:translate(-30%,-55%) scale(.5) rotate(-40deg)}}
+
+  .below{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
+         margin-top:4vh;animation:fadein2 .8s .9s both}
+  .below p{margin:0;max-width:360px;font-size:17px;line-height:1.55;opacity:.88}
+  @keyframes fadein2{from{opacity:0;transform:translateY(12px)}}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;text-decoration:none;
+       font-weight:600;background:var(--cream);color:var(--wine);transition:transform .2s}
+  .btn:hover{transform:rotate(-3deg) scale(1.04)}
+  .btn:focus-visible{outline:3px solid var(--apple);outline-offset:3px}
+
+  /* Løpebånd */
+  .marquee{background:var(--pink);color:var(--wine);overflow:hidden;transform:rotate(-1.5deg);
+           margin:0 -2vw;padding:14px 0;border-block:3px solid var(--wine)}
+  .marquee .track{display:flex;width:max-content;animation:scroll 28s linear infinite}
+  .marquee span{font-family:"Bagel Fat One","Arial Black",sans-serif;font-size:clamp(22px,3vw,34px);
+                padding:0 .6em;white-space:nowrap}
+  .marquee i{font-style:normal;color:var(--cream)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  footer{padding:28px 4vw;text-align:center;font-size:13px;opacity:.7}
+
+  @media (max-width:700px){
+    .word{font-size:31vw}
+    .badge{left:auto;right:5vw;top:5vh;width:34vw;transform:rotate(12deg)}
+    @keyframes fadein{from{opacity:0;transform:scale(.5) rotate(-40deg)}}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="dots" aria-hidden="true">
-    <span style="width:220px;height:220px;left:-60px;top:8%"></span>
-    <span style="width:140px;height:140px;right:6%;top:12%"></span>
-    <span style="width:90px;height:90px;left:12%;bottom:14%"></span>
-    <span style="width:260px;height:260px;right:-80px;bottom:-60px"></span>
-  </div>
-  <div class="inner">
-    <svg class="berry" viewBox="0 0 100 100" aria-hidden="true">
-      <g fill="#ff6b8f">
-        <circle cx="38" cy="42" r="10"/><circle cx="56" cy="40" r="10"/><circle cx="72" cy="46" r="9"/>
-        <circle cx="32" cy="60" r="10"/><circle cx="50" cy="58" r="10"/><circle cx="67" cy="62" r="10"/>
-        <circle cx="42" cy="76" r="10"/><circle cx="60" cy="77" r="9"/><circle cx="51" cy="91" r="7"/>
-      </g>
-      <path d="M54 32c-4-12-16-17-28-14 8 7 17 11 28 14zm0 0c6-10 18-13 30-9-9 6-19 9-30 9z" fill="#7fbf7a"/>
+<main class="hero">
+  <h1 class="word" aria-label="Crazy Fruit">
+    <div class="line crazy" aria-hidden="true">
+      <span style="--r:-6deg;--d:.00s">C</span><span style="--r:4deg;--y:.03em;--d:.05s">r</span><span style="--r:-3deg;--d:.10s">a</span><span style="--r:7deg;--y:-.02em;--d:.15s">z</span><span style="--r:-5deg;--y:.04em;--d:.20s">y</span>
+    </div>
+    <div class="line fruit" aria-hidden="true">
+      <span style="--r:5deg;--d:.30s">F</span><span style="--r:-7deg;--y:.04em;--d:.35s">r</span><span style="--r:3deg;--y:-.03em;--d:.40s">u</span><span style="--r:-4deg;--d:.45s">i</span><span style="--r:8deg;--y:.02em;--d:.50s">t</span>
+    </div>
+  </h1>
+
+  <div class="badge" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="98" fill="#f2c14e"/>
+      <defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+      <text><textPath href="#c">Kommer snart · Kommer snart · Kommer snart ·</textPath></text>
     </svg>
-    <h1>Crazy <span>Fruit</span></h1>
-    <div class="soon">Kommer snart</div>
-    <p>Fra bringebærfeltene og epletrærne på Nordre Sand Hovedgard ved Randsfjorden.</p>
-    <a class="btn" href="mailto:post@crazyfruit.no">post@crazyfruit.no</a>
+    <div class="core">
+      <svg viewBox="0 0 100 100">
+        <g fill="#b3123f">
+          <circle cx="38" cy="42" r="10"/><circle cx="56" cy="40" r="10"/><circle cx="72" cy="46" r="9"/>
+          <circle cx="32" cy="60" r="10"/><circle cx="50" cy="58" r="10"/><circle cx="67" cy="62" r="10"/>
+          <circle cx="42" cy="76" r="10"/><circle cx="60" cy="77" r="9"/><circle cx="51" cy="91" r="7"/>
+        </g>
+        <path d="M54 32c-4-12-16-17-28-14 8 7 17 11 28 14zm0 0c6-10 18-13 30-9-9 6-19 9-30 9z" fill="#2f5d3a"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="below">
+    <p>Fra bringebærfeltene og epletrærne på Nordre Sand Hovedgard ved Randsfjorden. Nettsiden kommer snart.</p>
+    <a class="btn" href="mailto:post@nordresand.no">post@nordresand.no →</a>
   </div>
 </main>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Kommer snart <i>✺</i></span><span>Bringebær <i>✺</i></span><span>Eple <i>✺</i></span><span>Randsfjorden <i>✺</i></span><span>Nordre Sand <i>✺</i></span>
+    <span>Kommer snart <i>✺</i></span><span>Bringebær <i>✺</i></span><span>Eple <i>✺</i></span><span>Randsfjorden <i>✺</i></span><span>Nordre Sand <i>✺</i></span>
+  </div>
+</div>
+
 <footer>
   Nordre Sand Hovedgard · Randsfjordvegen 1313, 2866 Enger · Se også <a href="https://nordresand.no">nordresand.no</a>
 </footer>
