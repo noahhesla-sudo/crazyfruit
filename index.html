@@ -260,12 +260,12 @@
   /* ---------- scroll-seksjon: ord på tvers ---------- */
   .ride{height:600vh;position:relative;background:var(--navy)}
   .ride .stick{position:sticky;top:0;height:100vh;overflow:hidden;color:var(--stone)}
-  .ride .track{position:absolute;top:50%;left:0;display:flex;align-items:center;gap:6vw;padding:0 8vw;
+  .ride .track{position:absolute;top:33%;left:0;display:flex;align-items:center;gap:6vw;padding:0 8vw;
                transform:translate3d(0,-50%,0);will-change:transform}
-  .ride .big{font:400 46vh/.8 var(--display);text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em}
+  .ride .big{font:400 28vh/.8 var(--display);text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em}
   .ride .big.o{color:transparent;-webkit-text-stroke:.018em var(--paper)}
   .ride .big.p{color:var(--paper)}
-  .ride .card{flex:0 0 auto;width:clamp(240px,26vw,380px);aspect-ratio:3/4;background:var(--paper);color:var(--navy);
+  .ride .card{flex:0 0 auto;width:clamp(190px,15vw,250px);aspect-ratio:3/4;background:var(--paper);color:var(--navy);
               padding:26px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(var(--rot))}
   .ride .card:nth-child(odd){background:var(--stone);color:var(--navy)}
   .ride .card .n{font:400 clamp(70px,8vw,120px)/.8 var(--display);color:var(--red)}
@@ -285,7 +285,31 @@
   .ride .caught p{font:400 clamp(20px,2.4vw,36px)/1.1 var(--display);text-transform:uppercase;margin:clamp(30px,4vw,56px) 0 22px}
   .ride .caught .btn{display:inline-block;color:var(--navy);border-color:var(--red)}
   .ride .caught .btn:hover{color:var(--paper)}
-  .ride .card .n{font-size:clamp(46px,5vw,76px)!important}
+  .ride .card .n{font-size:clamp(36px,3.4vw,56px)!important}
+  .ride .card{padding:18px!important}
+  .ride .card .w{font-size:clamp(24px,2.2vw,34px)!important}
+  .ride .card h3{font-size:clamp(20px,1.9vw,30px)!important;margin-bottom:6px!important}
+  .ride .card p{font-size:13px!important}
+  /* reisen: landskap i lag som suser forbi */
+  .ride .land{position:absolute;inset:0;pointer-events:none}
+  .ride .layer{position:absolute;left:0;bottom:9vh;will-change:transform;overflow:visible}
+  .ride .layer.far{height:30vh;opacity:.22}
+  .ride .layer.mid{height:40vh;opacity:.9}
+  .ride .layer .sg{font:400 26px var(--display);letter-spacing:.04em;text-transform:uppercase}
+  .ride .ground{position:absolute;left:0;right:0;bottom:0;height:9vh;background:
+       repeating-linear-gradient(90deg,currentColor 0 60px,transparent 60px 160px) 0 30%/100% 3px no-repeat,
+       repeating-linear-gradient(90deg,currentColor 0 20px,transparent 20px 90px) 0 70%/100% 3px no-repeat;
+       border-top:3px solid currentColor;opacity:.5}
+  .ride .chaser{position:absolute;left:0;top:0;width:clamp(70px,11vh,120px);z-index:1;will-change:transform}
+  .ride .chaser svg{width:100%;overflow:visible}
+  .ride .chaser .leg,.ride .chaser .arm{transform-box:view-box}
+  .ride .chaser .leg{transform-origin:50px 96px}.ride .chaser .arm{transform-origin:60px 62px}
+  .ride .du{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);font:400 14px/1 var(--display);letter-spacing:.2em;
+            background:var(--red);color:var(--paper);padding:5px 8px 4px;border-radius:4px}
+  .ride .puff{position:absolute;width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.4;pointer-events:none;
+              animation:puff .7s ease-out forwards;z-index:1}
+  @keyframes puff{to{transform:translate(-40px,-18px) scale(2.4);opacity:0}}
+
   .ride .bar2{position:absolute;left:0;bottom:0;height:8px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
   .ride .label{position:absolute;top:3vh;left:3vw;right:3vw;display:flex;color:var(--paper);justify-content:space-between;
                font:400 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
@@ -327,13 +351,15 @@
     .mascot-wrap{width:78vw}
     .bands{height:150px}
     .ride{height:680vh}
+    .ride .big{font-size:22vh}
+    .ride .track{top:30%}
     .ride .caught{top:16vh}
     .ride .big{font-size:34vh}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
     .ww{display:none}
-    .ride .rope,.ride .runner{display:none}.ride .caught{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:8vh auto 0}
+    .ride .rope,.ride .runner,.ride .land,.ride .chaser{display:none}.ride .caught{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:8vh auto 0}
     .ride{height:auto}.ride .stick{position:relative;height:auto;padding:12vh 0}.ride .track{position:relative;top:0;transform:none;flex-wrap:wrap}
   }
 </style>
@@ -449,6 +475,7 @@
   <div class="stick">
     <div class="flood" aria-hidden="true"><i class="ring"></i><i class="fill"></i></div>
     <div class="label" aria-hidden="true"><span>Most wanted / Crazy Fruit</span><span>Avstand <b class="pct">420 m</b></span></div>
+    <div class="land" aria-hidden="true"><svg class="layer far" viewBox="0 0 3200 300" style="width:320.0vh" aria-hidden="true"><path fill="currentColor" d="M0 300V190h140l40-50h170l50 70h120l60-90h200l40 60h160l30-40h190l50 80h140l60-110h220l40 70h150l40-40h200l60 90h150l40-60h180l50 50h200l50-80h180l40 70h160V300z"/></svg><svg class="layer mid" viewBox="0 0 6400 400" style="width:640.0vh" aria-hidden="true"><g fill="currentColor"><path d="M120 400v-110q0-12 10-12t10 12v110zM120 339.5h-14q-8 0-8-8v-26q0-8 6-8t6 8v18h10zM140 323.0h14v-22q0-8 6-8t6 8v30q0 8-8 8h-18z"/><path d="M520 400v-80q0-12 10-12t10 12v80zM520 356.0h-14q-8 0-8-8v-26q0-8 6-8t6 8v18h10zM540 344.0h14v-22q0-8 6-8t6 8v30q0 8-8 8h-18z"/><rect x="326" y="250" width="8" height="150"/><rect x="190.0" y="232" width="280" height="46" rx="4"/><text x="330" y="266" text-anchor="middle" fill="var(--navy)" class="sg">Bringebærfeltene →</text><ellipse cx="620" cy="372.1" rx="38" ry="31"/><ellipse cx="694" cy="368.5" rx="38" ry="35"/><ellipse cx="768" cy="373.9" rx="38" ry="29"/><ellipse cx="842" cy="367.6" rx="38" ry="36"/><ellipse cx="916" cy="376.6" rx="38" ry="26"/><ellipse cx="990" cy="369.4" rx="38" ry="34"/><ellipse cx="1064" cy="372.1" rx="38" ry="31"/><ellipse cx="1138" cy="370.3" rx="38" ry="33"/><ellipse cx="1212" cy="373.0" rx="38" ry="30"/><ellipse cx="1286" cy="370.3" rx="38" ry="33"/><ellipse cx="1360" cy="371.2" rx="38" ry="32"/><ellipse cx="1434" cy="369.4" rx="38" ry="34"/><ellipse cx="1508" cy="370.3" rx="38" ry="33"/><ellipse cx="1582" cy="373.0" rx="38" ry="30"/><ellipse cx="1656" cy="376.6" rx="38" ry="26"/><ellipse cx="1730" cy="374.8" rx="38" ry="28"/><ellipse cx="1804" cy="371.2" rx="38" ry="32"/><ellipse cx="1878" cy="372.1" rx="38" ry="31"/><ellipse cx="1952" cy="367.6" rx="38" ry="36"/><ellipse cx="2026" cy="374.8" rx="38" ry="28"/><ellipse cx="2100" cy="368.5" rx="38" ry="35"/><ellipse cx="2174" cy="371.2" rx="38" ry="32"/><ellipse cx="2248" cy="373.9" rx="38" ry="29"/><ellipse cx="2322" cy="375.7" rx="38" ry="27"/><ellipse cx="2396" cy="368.5" rx="38" ry="35"/><rect x="2460" y="330" width="8" height="70"/><rect x="2524" y="330" width="8" height="70"/><rect x="2588" y="330" width="8" height="70"/><rect x="2652" y="330" width="8" height="70"/><rect x="2716" y="330" width="8" height="70"/><rect x="2460" y="346" width="320" height="6"/><rect x="2460" y="372" width="320" height="6"/><rect x="2896" y="250" width="8" height="150"/><rect x="2805.0" y="232" width="190" height="46" rx="4"/><text x="2900" y="266" text-anchor="middle" fill="var(--navy)" class="sg">Epletrærne →</text><rect x="3071" y="209.5" width="18" height="190.5"/><circle cx="3080" cy="209.5" r="81"/><circle cx="3031.4" cy="237.85" r="44.550000000000004"/><circle cx="3128.6" cy="237.85" r="44.550000000000004"/><rect x="3321" y="207.0" width="18" height="193.0"/><circle cx="3330" cy="207.0" r="86"/><circle cx="3278.4" cy="237.1" r="47.300000000000004"/><circle cx="3381.6" cy="237.1" r="47.300000000000004"/><rect x="3571" y="210.0" width="18" height="190.0"/><circle cx="3580" cy="210.0" r="80"/><circle cx="3532.0" cy="238.0" r="44.0"/><circle cx="3628.0" cy="238.0" r="44.0"/><rect x="3821" y="206.0" width="18" height="194.0"/><circle cx="3830" cy="206.0" r="88"/><circle cx="3777.2" cy="236.8" r="48.400000000000006"/><circle cx="3882.8" cy="236.8" r="48.400000000000006"/><rect x="4071" y="205.5" width="18" height="194.5"/><circle cx="4080" cy="205.5" r="89"/><circle cx="4026.6" cy="236.65" r="48.95"/><circle cx="4133.4" cy="236.65" r="48.95"/><rect x="4321" y="209.5" width="18" height="190.5"/><circle cx="4330" cy="209.5" r="81"/><circle cx="4281.4" cy="237.85" r="44.550000000000004"/><circle cx="4378.6" cy="237.85" r="44.550000000000004"/><rect x="4571" y="205.5" width="18" height="194.5"/><circle cx="4580" cy="205.5" r="89"/><circle cx="4526.6" cy="236.65" r="48.95"/><circle cx="4633.4" cy="236.65" r="48.95"/><rect x="4856" y="250" width="8" height="150"/><rect x="4750.0" y="232" width="220" height="46" rx="4"/><text x="4860" y="266" text-anchor="middle" fill="var(--navy)" class="sg">Randsfjorden →</text><rect x="5000" y="336" width="1400" height="64" opacity=".35"/><path d="M5000 336c120-60 260-90 420-70s300 50 480 10 330-30 500 0v60H5000z" opacity=".18"/><path d="M5922 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5273 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5425 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5360 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5409 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6053 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5399 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6071 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5817 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6223 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5368 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5129 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5310 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5385 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5498 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5157 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5535 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6126 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5767 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6214 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5368 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5824 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6294 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5961 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5367 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5410 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5700 330h90l-14 16h-62z"/><rect x="5742" y="270" width="5" height="60"/><path d="M5747 272l36 50h-36z"/></g><g fill="#EB2F33"><circle cx="603" cy="374.1" r="5"/><circle cx="635" cy="352.1" r="5"/><circle cx="598" cy="383.1" r="5"/><circle cx="600" cy="372.1" r="5"/><circle cx="671" cy="373.5" r="5"/><circle cx="681" cy="343.5" r="5"/><circle cx="673" cy="368.5" r="5"/><circle cx="694" cy="345.5" r="5"/><circle cx="747" cy="387.9" r="5"/><circle cx="769" cy="355.9" r="5"/><circle cx="794" cy="388.9" r="5"/><circle cx="749" cy="366.9" r="5"/><circle cx="856" cy="376.6" r="5"/><circle cx="819" cy="375.6" r="5"/><circle cx="853" cy="364.6" r="5"/><circle cx="819" cy="353.6" r="5"/><circle cx="925" cy="366.6" r="5"/><circle cx="908" cy="384.6" r="5"/><circle cx="899" cy="365.6" r="5"/><circle cx="926" cy="377.6" r="5"/><circle cx="1016" cy="386.4" r="5"/><circle cx="975" cy="349.4" r="5"/><circle cx="1001" cy="379.4" r="5"/><circle cx="1004" cy="355.4" r="5"/><circle cx="1044" cy="384.1" r="5"/><circle cx="1083" cy="353.1" r="5"/><circle cx="1074" cy="352.1" r="5"/><circle cx="1077" cy="362.1" r="5"/><circle cx="1155" cy="379.3" r="5"/><circle cx="1139" cy="365.3" r="5"/><circle cx="1141" cy="382.3" r="5"/><circle cx="1141" cy="368.3" r="5"/><circle cx="1201" cy="362.0" r="5"/><circle cx="1230" cy="366.0" r="5"/><circle cx="1191" cy="387.0" r="5"/><circle cx="1205" cy="384.0" r="5"/><circle cx="1281" cy="391.3" r="5"/><circle cx="1288" cy="363.3" r="5"/><circle cx="1298" cy="349.3" r="5"/><circle cx="1267" cy="377.3" r="5"/><circle cx="1344" cy="368.2" r="5"/><circle cx="1343" cy="378.2" r="5"/><circle cx="1360" cy="349.2" r="5"/><circle cx="1376" cy="351.2" r="5"/><circle cx="1444" cy="363.4" r="5"/><circle cx="1429" cy="387.4" r="5"/><circle cx="1430" cy="381.4" r="5"/><circle cx="1439" cy="380.4" r="5"/><circle cx="1486" cy="350.3" r="5"/><circle cx="1499" cy="375.3" r="5"/><circle cx="1526" cy="387.3" r="5"/><circle cx="1486" cy="348.3" r="5"/><circle cx="1597" cy="387.0" r="5"/><circle cx="1599" cy="379.0" r="5"/><circle cx="1574" cy="375.0" r="5"/><circle cx="1598" cy="373.0" r="5"/><circle cx="1659" cy="380.6" r="5"/><circle cx="1640" cy="365.6" r="5"/><circle cx="1661" cy="361.6" r="5"/><circle cx="1643" cy="376.6" r="5"/><circle cx="1751" cy="369.8" r="5"/><circle cx="1729" cy="379.8" r="5"/><circle cx="1735" cy="359.8" r="5"/><circle cx="1714" cy="382.8" r="5"/><circle cx="1813" cy="364.2" r="5"/><circle cx="1786" cy="374.2" r="5"/><circle cx="1813" cy="364.2" r="5"/><circle cx="1823" cy="373.2" r="5"/><circle cx="1895" cy="373.1" r="5"/><circle cx="1866" cy="358.1" r="5"/><circle cx="1857" cy="360.1" r="5"/><circle cx="1861" cy="363.1" r="5"/><circle cx="1940" cy="339.6" r="5"/><circle cx="1957" cy="376.6" r="5"/><circle cx="1937" cy="355.6" r="5"/><circle cx="1944" cy="339.6" r="5"/><circle cx="2026" cy="388.8" r="5"/><circle cx="2023" cy="390.8" r="5"/><circle cx="2020" cy="362.8" r="5"/><circle cx="2044" cy="386.8" r="5"/><circle cx="2115" cy="384.5" r="5"/><circle cx="2121" cy="344.5" r="5"/><circle cx="2103" cy="390.5" r="5"/><circle cx="2117" cy="376.5" r="5"/><circle cx="2173" cy="372.2" r="5"/><circle cx="2173" cy="353.2" r="5"/><circle cx="2178" cy="387.2" r="5"/><circle cx="2173" cy="350.2" r="5"/><circle cx="2226" cy="365.9" r="5"/><circle cx="2250" cy="362.9" r="5"/><circle cx="2229" cy="373.9" r="5"/><circle cx="2260" cy="355.9" r="5"/><circle cx="2296" cy="365.7" r="5"/><circle cx="2330" cy="362.7" r="5"/><circle cx="2319" cy="357.7" r="5"/><circle cx="2300" cy="369.7" r="5"/><circle cx="2394" cy="350.5" r="5"/><circle cx="2410" cy="357.5" r="5"/><circle cx="2392" cy="379.5" r="5"/><circle cx="2393" cy="371.5" r="5"/><circle cx="3033" cy="215.5" r="9"/><circle cx="3078" cy="214.5" r="9"/><circle cx="3080" cy="192.5" r="9"/><circle cx="3029" cy="171.5" r="9"/><circle cx="3032" cy="248.5" r="9"/><circle cx="3062" cy="247.5" r="9"/><circle cx="3386" cy="234.0" r="9"/><circle cx="3305" cy="212.0" r="9"/><circle cx="3269" cy="172.0" r="9"/><circle cx="3356" cy="164.0" r="9"/><circle cx="3270" cy="243.0" r="9"/><circle cx="3340" cy="228.0" r="9"/><circle cx="3609" cy="188.0" r="9"/><circle cx="3586" cy="201.0" r="9"/><circle cx="3636" cy="176.0" r="9"/><circle cx="3565" cy="183.0" r="9"/><circle cx="3588" cy="224.0" r="9"/><circle cx="3619" cy="219.0" r="9"/><circle cx="3819" cy="221.0" r="9"/><circle cx="3811" cy="246.0" r="9"/><circle cx="3823" cy="247.0" r="9"/><circle cx="3864" cy="237.0" r="9"/><circle cx="3820" cy="168.0" r="9"/><circle cx="3894" cy="206.0" r="9"/><circle cx="4018" cy="144.5" r="9"/><circle cx="4082" cy="201.5" r="9"/><circle cx="4077" cy="165.5" r="9"/><circle cx="4099" cy="198.5" r="9"/><circle cx="4100" cy="187.5" r="9"/><circle cx="4031" cy="169.5" r="9"/><circle cx="4298" cy="213.5" r="9"/><circle cx="4294" cy="196.5" r="9"/><circle cx="4295" cy="214.5" r="9"/><circle cx="4348" cy="231.5" r="9"/><circle cx="4376" cy="153.5" r="9"/><circle cx="4330" cy="236.5" r="9"/><circle cx="4532" cy="247.5" r="9"/><circle cx="4541" cy="190.5" r="9"/><circle cx="4562" cy="202.5" r="9"/><circle cx="4556" cy="196.5" r="9"/><circle cx="4596" cy="152.5" r="9"/><circle cx="4612" cy="200.5" r="9"/></g></svg><div class="ground"></div></div>
     <div class="track">
       <span class="big">Most</span>
       <span class="big o">wanted</span>
@@ -460,6 +487,16 @@
       <article class="card" style="--rot:-2deg"><span class="w">Wanted</span><span class="n">Spor 03</span><div><h3>Randsfjorden</h3><p>Ingen steder å løpe nå.</p></div></article>
     </div>
     <svg class="rope" aria-hidden="true"><path class="line"/><ellipse class="loop"/></svg>
+    <div class="chaser" aria-hidden="true"><span class="du">Du</span>
+      <svg viewBox="0 0 100 150"><g fill="currentColor">
+        <ellipse cx="50" cy="26" rx="40" ry="7"/><path d="M30 26c0-22 8-24 20-24s20 2 20 24z"/>
+        <circle cx="50" cy="42" r="13"/><rect x="38" y="56" width="24" height="44" rx="10"/></g>
+        <path d="M38 62l-14 18" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+        <g class="arm"><path d="M60 62l16-26" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></g>
+        <path d="M40 58h20l-10 10z" fill="#EB2F33"/>
+        <g class="leg l"><path d="M44 96v40" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></g>
+        <g class="leg r"><path d="M56 96v40" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></g>
+      </svg></div>
     <div class="runner" aria-hidden="true"><span class="bubble">Ta meg hvis du kan!</span></div>
     <div class="caught">
       <span class="st">Fanget!</span>
@@ -592,7 +629,10 @@
   const chars = [...document.querySelectorAll('.word .ch')];
   const ride = document.querySelector('.ride'), track = ride.querySelector('.track'),
         bar2 = ride.querySelector('.bar2'), pct = ride.querySelector('.pct'), runner = ride.querySelector('.runner'), bubble = ride.querySelector('.bubble'),
-        rope = ride.querySelector('.rope'), line = rope.querySelector('.line'), loop = rope.querySelector('.loop'), caught = ride.querySelector('.caught');
+        rope = ride.querySelector('.rope'), line = rope.querySelector('.line'), loop = rope.querySelector('.loop'), caught = ride.querySelector('.caught'),
+        far = ride.querySelector('.layer.far'), mid = ride.querySelector('.layer.mid'), ground = ride.querySelector('.ground'),
+        chaser = ride.querySelector('.chaser'), legs = chaser.querySelectorAll('.leg'), arm = chaser.querySelector('.arm');
+  let lastPuff = 0;
   // figuren triller med i scroll-seksjonen
   const mainSvg = document.querySelector('.mascot.main');
   const rollSvg = mainSvg.cloneNode(true); rollSvg.removeAttribute('class'); rollSvg.setAttribute('aria-hidden', 'true'); rollSvg.removeAttribute('role'); rollSvg.removeAttribute('aria-label');
@@ -610,7 +650,8 @@
     const W = innerWidth, H = innerHeight, S = runner.offsetWidth, now = performance.now();
     const caughtT = cl(p, CATCH[0], CATCH[1]);
     // figuren løper unna, mot høyre, og bremser når den blir fanget
-    let x = W * .66 + Math.sin(p * 24) * W * .1, y = H - S - H * .07;
+    const G = H * .09;
+    let x = W * .64 + Math.sin(p * 24) * W * .08, y = H - S - G + S * .03;
     x = x + (W * .5 - S / 2 - x) * ez(cl(p, .76, .84));
     // hopp over lassoen
     let jump = 0;
@@ -626,13 +667,29 @@
     if (l) bubble.textContent = l[2];
     bubble.style.opacity = l ? 1 : 0;
     // lassoen
-    const sx = -30, sy = H * .9, tx0 = x + S / 2, ty0 = H - S * .45 - H * .07;
+    // du løper etter
+    const C = chaser.offsetWidth, CH = C * 1.5, run = p < CATCH[1];
+    const cx = W * .1 + (x - W * .1 - C * 1.6) * ez(cl(p, .78, .9)) * .85 + Math.sin(p * 17) * W * .02;
+    const cy = H - CH - G + C * .1 - (run ? Math.abs(Math.sin(now / 80)) * C * .12 : 0);
+    chaser.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotate(${run ? 6 : 0}deg)`;
+    const sw = run ? Math.sin(now / 80) * 32 : 0;
+    legs[0].style.transform = `rotate(${sw}deg)`; legs[1].style.transform = `rotate(${-sw}deg)`;
+    arm.style.transform = `rotate(${Math.sin(now / 60) * 25}deg)`;
+    // støvskyer bak føttene
+    if (run && now - lastPuff > 140 && Math.abs(sv) > .15) {
+      lastPuff = now;
+      [[x + S * .2, H - G - 10], [cx + C * .2, H - G - 10]].forEach(([px, py]) => {
+        const d = document.createElement('span'); d.className = 'puff'; d.style.left = px + 'px'; d.style.top = py + 'px';
+        runner.parentNode.appendChild(d); setTimeout(() => d.remove(), 720);
+      });
+    }
+    const sx = cx + C * .78, sy = cy + C * .2, tx0 = x + S / 2, ty0 = H - S * .45 - G;
     let f = 0, r = S * .75, show = false, tx = tx0, ty = ty0;
     misses.forEach(([a, b]) => {
       const t = cl(p, a, b);
       if (t > 0 && t < 1) { show = true; f = t < .55 ? ez(t / .55) : 1 - ez((t - .55) / .45); }
     });
-    if (p > CATCH[0]) { show = true; f = ez(caughtT); r = S * (.75 - .3 * cl(p, CATCH[1], CATCH[1] + .03)); ty = H - S * .5 - H * .07; }
+    if (p > CATCH[0]) { show = true; f = ez(caughtT); r = S * (.75 - .3 * cl(p, CATCH[1], CATCH[1] + .03)); ty = H - S * .5 - G; }
     rope.style.opacity = show ? 1 : 0;
     if (show) {
       rope.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -681,6 +738,10 @@
       const pt = cl(p, 0, .86);
       track.style.transform = `translate3d(${-pt * dist}px,-50%,0) skewX(${(-k).toFixed(2)}deg)`;
       track.style.opacity = 1 - cl(p, .86, .92) * .88;
+      const pl = cl(p, 0, .84);
+      mid.style.transform = `translate3d(${-pl * (mid.getBoundingClientRect().width - innerWidth * .7)}px,0,0)`;
+      far.style.transform = `translate3d(${-pl * (far.getBoundingClientRect().width - innerWidth) * .6}px,0,0)`;
+      ground.style.backgroundPosition = `${-p * 9000}px 30%, ${-p * 14000}px 70%`;
       chase(p);
     }
     bar2.style.transform = `scaleX(${p})`;
