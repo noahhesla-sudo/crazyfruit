@@ -226,19 +226,11 @@
   .band i{font-style:normal;color:var(--red)}
   @keyframes hscroll{to{transform:translateX(-50%)}}
 
-  .soon{height:340vh;position:relative;background:var(--navy)}
-  .soon .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 3vw;transition:background .3s}
-  .soon.full .st{background:var(--red)}
-  .soon svg{display:block;width:100%;height:auto;overflow:visible;will-change:transform}
-  .soon .fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;pointer-events:none;text-align:center}
-  .soon.full .fin{pointer-events:auto}
-  .soon .fin p{margin:0;font:400 clamp(64px,13vw,220px)/.85 var(--display);text-transform:uppercase;color:var(--navy)}
-  .soon .fin a{font:400 clamp(16px,1.6vw,22px)/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:3px solid var(--paper);padding-bottom:4px}
+  .soon{background:var(--navy);padding:14vh 3vw 8vh;overflow:hidden}
+  .soon svg{display:block;width:100%;height:auto;overflow:visible;cursor:grab;touch-action:pan-y}
   .soon text{font:400 300px var(--display);letter-spacing:0}
   .soon .ol{fill:none;stroke:var(--stone);stroke-width:3}
-  .soon .wave{fill:var(--red);animation:soonWave 3.2s linear infinite}
-  @keyframes soonWave{to{transform:translateX(-1600px)}}
-  .soon .lvl{transform:translateY(300px);transition:transform .25s linear}
+  .soon .wave{fill:var(--red)}
   .soon .meta{display:flex;align-items:center;gap:18px;margin:4vh auto 0;max-width:620px;font:400 15px/1 var(--display);
               letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
   .soon .meta .bar{flex:1;height:4px;background:rgba(99,156,197,.25);position:relative;overflow:hidden}
@@ -382,7 +374,7 @@
     .hint .d{display:none}.hint .m{display:inline}
     .mascot-wrap{width:78vw}
     .bands{height:150px}
-    .soon .st{padding:0 4vw}
+    .soon{padding:10vh 4vw 6vh}
     .soon .meta{font-size:12px;gap:12px;letter-spacing:.16em}
     .ride{height:680vh}
     .ride .big{font-size:22vh}
@@ -393,7 +385,6 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
     .ww{display:none}
-    .soon{height:auto}.soon .st{position:relative;height:auto;padding:12vh 3vw}.soon .fin{position:relative;opacity:1;margin-top:6vh}.soon .fin p{color:var(--paper)}
     .ride .rope,.ride .runner,.ride .world,.ride .hands,.ride .thought,.ride .stick > .bubble{display:none}.ride .caught{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:8vh auto 0}
     .ride{height:auto}.ride .stick{position:relative;height:auto;padding:12vh 0}.ride .track{position:relative;top:0;transform:none;flex-wrap:wrap}
   }
@@ -541,11 +532,10 @@
  <div class="st">
   <svg viewBox="0 0 1600 300" aria-hidden="true">
     <defs><clipPath id="soonClip"><text x="800" y="262" text-anchor="middle" textLength="1540" lengthAdjust="spacingAndGlyphs">COMING SOON</text></clipPath></defs>
-    <g clip-path="url(#soonClip)"><g class="lvl"><path class="wave" d="M0 20 L0 20.0 L40 29.4 L80 35.2 L120 35.2 L160 29.4 L200 20.0 L240 10.6 L280 4.8 L320 4.8 L360 10.6 L400 20.0 L440 29.4 L480 35.2 L520 35.2 L560 29.4 L600 20.0 L640 10.6 L680 4.8 L720 4.8 L760 10.6 L800 20.0 L840 29.4 L880 35.2 L920 35.2 L960 29.4 L1000 20.0 L1040 10.6 L1080 4.8 L1120 4.8 L1160 10.6 L1200 20.0 L1240 29.4 L1280 35.2 L1320 35.2 L1360 29.4 L1400 20.0 L1440 10.6 L1480 4.8 L1520 4.8 L1560 10.6 L1600 20.0 L1640 29.4 L1680 35.2 L1720 35.2 L1760 29.4 L1800 20.0 L1840 10.6 L1880 4.8 L1920 4.8 L1960 10.6 L2000 20.0 L2040 29.4 L2080 35.2 L2120 35.2 L2160 29.4 L2200 20.0 L2240 10.6 L2280 4.8 L2320 4.8 L2360 10.6 L2400 20.0 L2440 29.4 L2480 35.2 L2520 35.2 L2560 29.4 L2600 20.0 L2640 10.6 L2680 4.8 L2720 4.8 L2760 10.6 L2800 20.0 L2840 29.4 L2880 35.2 L2920 35.2 L2960 29.4 L3000 20.0 L3040 10.6 L3080 4.8 L3120 4.8 L3160 10.6 L3200 20.0 L3200 420 L0 420Z"/></g></g>
+    <g clip-path="url(#soonClip)"><path class="wave"/></g>
     <text class="ol" x="800" y="262" text-anchor="middle" textLength="1540" lengthAdjust="spacingAndGlyphs">COMING SOON</text>
   </svg>
   <p class="meta"><span>Laster Crazy Fruit</span><span class="bar"><i></i></span><span><b class="sp">0</b>%</span></p>
-  <div class="fin"><p>Vi sees snart.</p><a href="mailto:post@nordresand.no">post@nordresand.no</a></div>
  </div>
 </section>
 
@@ -853,35 +843,45 @@
   }
   requestAnimationFrame(frame);
 
-  // ---------- COMING SOON fylles, og så zoomer du inn til den dekker hele skjermen ----------
+  // ---------- COMING SOON: vann som fylles mens du blar, og som skvulper når du drar musa over ----------
   const soon = document.querySelector('.soon');
   if (soon) {
-    const svgS = soon.querySelector('svg'), lvl = soon.querySelector('.lvl'), sp = soon.querySelector('.sp'),
-          sbar = soon.querySelector('.meta .bar i'), meta = soon.querySelector('.meta'), fin = soon.querySelector('.fin'),
-          ol = soon.querySelector('.ol');
-    const ezIn = t => t * t * t;
+    const svgS = soon.querySelector('svg'), wave = soon.querySelector('.wave'), sp = soon.querySelector('.sp'),
+          sbar = soon.querySelector('.meta .bar i');
+    const N = 90, hgt = new Float32Array(N + 1), vel = new Float32Array(N + 1);
+    let lastX = null, lastY = null;
+    const poke = (cx, dy, dx) => {
+      const r = svgS.getBoundingClientRect(), x = (cx - r.left) / r.width * 1600, i0 = Math.round(x / 1600 * N);
+      const push = Math.max(-40, Math.min(40, dy * 2.4 + dx * .8));
+      for (let j = -3; j <= 3; j++) { const i = i0 + j; if (i >= 0 && i <= N) vel[i] += push * (1 - Math.abs(j) / 4); }
+    };
+    svgS.addEventListener('pointermove', e => {
+      if (lastX !== null) poke(e.clientX, e.clientY - lastY, Math.abs(e.clientX - lastX) * Math.sign(Math.sin(e.clientX / 40)));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    svgS.addEventListener('pointerleave', () => { lastX = lastY = null; });
+    svgS.addEventListener('pointerdown', e => poke(e.clientX, 40, 0));
     const soonTick = () => {
       const r = soon.getBoundingClientRect();
       if (r.top < innerHeight && r.bottom > 0) {
-        const q = reduce ? 0 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-        const enter = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight));
-        const f = reduce ? 1 : Math.min(1, enter * .45 + cl(q, 0, .3) * .55);
+        const f = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + 60)));
         const pctv = Math.round(f * 97);
-        lvl.style.transform = `translateY(${(250 - f * 250).toFixed(1)}px)`;
         sp.textContent = pctv; sbar.style.transform = `scaleX(${f * .97})`;
         soon.classList.toggle('done', pctv >= 97);
-        if (!reduce) {
-          // zoom inn i «I»-en til den fyller skjermen
-          const z = cl(q, .36, .82);
-          let ox = 50, oy = 50;
-          try { const e = ol.getExtentOfChar(3); ox = (e.x + e.width * .42) / 1600 * 100; oy = 46; } catch (_) {}
-          svgS.style.transformOrigin = `${ox}% ${oy}%`;
-          svgS.style.transform = `scale(${(1 + ezIn(z) * 70).toFixed(3)})`;
-          meta.style.opacity = 1 - cl(q, .34, .42);
-          soon.classList.toggle('full', z > .9);
-          const fo = cl(q, .86, .95);
-          fin.style.opacity = fo; fin.style.transform = `scale(${(1.15 - fo * .15).toFixed(3)})`;
+        // fjær-simulering av vannflaten
+        for (let i = 0; i <= N; i++) { vel[i] += -hgt[i] * .025 - vel[i] * .03; hgt[i] += vel[i]; }
+        for (let k = 0; k < 4; k++) for (let i = 0; i <= N; i++) {
+          if (i > 0) { const d = (hgt[i] - hgt[i - 1]) * .12; vel[i - 1] += d; }
+          if (i < N) { const d = (hgt[i] - hgt[i + 1]) * .12; vel[i + 1] += d; }
         }
+        const t = reduce ? 0 : performance.now() / 1000, level = 270 - 250 * f;
+        let d = `M0 320`;
+        for (let i = 0; i <= N; i++) {
+          const x = i / N * 1600;
+          const y = level + Math.sin(x / 130 + t * 1.6) * 9 + Math.sin(x / 61 - t * 2.3) * 4 + Math.max(-90, Math.min(90, hgt[i]));
+          d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+        wave.setAttribute('d', d + 'L1600 320Z');
       }
       requestAnimationFrame(soonTick);
     };
