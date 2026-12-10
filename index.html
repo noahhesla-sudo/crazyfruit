@@ -91,7 +91,6 @@
   @keyframes fallR{to{transform:translate(40%,120vh) rotate(42deg)}}
   .ww .wanted{font:400 clamp(34px,3.9vw,58px)/.9 "Rye",Georgia,serif;letter-spacing:0;margin:0;white-space:nowrap}
   .ww .rule{height:3px;background:var(--navy);margin:5% 0;position:relative}
-  .ww .rule::after{content:"✺";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#efe6d2;padding:0 8px;color:var(--red);font-size:16px;line-height:1}
   .ww .mug{position:relative;aspect-ratio:1;border:4px solid var(--navy);background:var(--stone);overflow:hidden}
   .ww .mug svg{width:100%;height:100%}
   .ww .mug .stripes{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(3,32,61,.18) 22px 24px)}
@@ -147,9 +146,6 @@
 
   /* venstre: navy panel med typografi */
   .left{position:relative;padding:3.2vh 3vw 4vh;display:flex;flex-direction:column;overflow:hidden}
-  .manifest{font:400 clamp(13px,1.05vw,16px)/1.25 var(--display);letter-spacing:.02em;text-transform:uppercase;max-width:30em;
-            margin:0;opacity:0;animation:in .6s 1.9s forwards}
-  .manifest b{color:var(--red);font-weight:400}
   .word{margin:auto 0 0;font:400 clamp(120px,19.5vw,360px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;
         position:relative;z-index:2;user-select:none}
   .word .row{display:flex;white-space:nowrap}
@@ -269,7 +265,6 @@
   .ride .big{font:400 46vh/.8 var(--display);text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em}
   .ride .big.o{color:transparent;-webkit-text-stroke:.018em var(--paper)}
   .ride .big.p{color:var(--paper)}
-  .ride .big.star{display:inline-block;color:var(--red)}
   .ride .card{flex:0 0 auto;width:clamp(240px,26vw,380px);aspect-ratio:3/4;background:var(--paper);color:var(--navy);
               padding:26px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(var(--rot))}
   .ride .card:nth-child(odd){background:var(--stone);color:var(--navy)}
@@ -281,6 +276,28 @@
   .ride .bar2{position:absolute;left:0;bottom:0;height:8px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
   .ride .label{position:absolute;top:3vh;left:3vw;right:3vw;display:flex;color:var(--paper);justify-content:space-between;
                font:400 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+
+
+  /* WANTED-kort i scroll-delen */
+  .ride .card{background:#efe6d2!important;color:var(--navy)!important;text-align:center;box-shadow:0 30px 50px -25px rgba(0,0,0,.6)}
+  .ride .card .w{font:400 clamp(30px,3.2vw,48px)/1 "Rye",Georgia,serif;border-bottom:3px solid var(--navy);padding-bottom:8px}
+  .ride .card .n{align-self:center}
+  /* fargeskifte-twist: rød sirkel sprenger ut, paletten snur */
+  .ride .flood{position:absolute;inset:0;pointer-events:none}
+  .ride .flood i{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+  .ride .flood .ring{background:var(--red);transition-delay:.14s}
+  .ride .flood .fill{background:var(--stone);transition-delay:0s}
+  .ride.flip .flood .ring{transition-delay:0s}
+  .ride.flip .flood .fill{transition-delay:.16s}
+  .ride.flip .flood i{clip-path:circle(75% at 50% 50%)}
+  .ride .track,.ride .roller,.ride .label,.ride .bar2{z-index:1}
+  .ride .stick,.ride .big,.ride .label{transition:color .4s .35s,-webkit-text-stroke-color .4s .35s}
+  .ride.flip .stick{color:var(--navy)}
+  .ride.flip .big.p,.ride.flip .label{color:var(--navy)}
+  .ride.flip .big.o{-webkit-text-stroke-color:var(--navy)}
+  .ride.flip .bar2{background:var(--navy)}
+
+  .strip i,.band i{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:var(--red);vertical-align:middle;margin:0 .7em;font-size:inherit}
 
   /* ---------- mobil ---------- */
   @media (max-width:900px){
@@ -362,14 +379,13 @@
 <div class="cur ring" aria-hidden="true"><span>Klikk</span></div><div class="cur dot" aria-hidden="true"></div>
 
 <header class="bar">
-  <span>Crazy Fruit ✺</span>
+  <span>Crazy Fruit</span>
   <span class="mid">Nordre Sand Hovedgard — Randsfjorden</span>
   <span class="live">Kommer snart</span>
 </header>
 
 <main class="hero">
   <section class="left">
-    <p class="manifest">Vi prøvde å være vanlig frukt.<br><b>Det gikk ikke.</b><br>Fra bringebærfeltene og epletrærne på Nordre Sand Hovedgard ved Randsfjorden. Litt for mye sol, litt for mye fart, og en hatt ingen ba om. Nettsiden kommer snart.</p>
 
     <h1 class="word" aria-label="Crazy Fruit">
       <span class="row crazy" aria-hidden="true"><span class="ch" style="--d:1.15s;--fx:49%;--fy:113%;--fr:-54deg;--r:-8deg">C</span><span class="ch" style="--d:1.22s;--fx:-76%;--fy:-94%;--fr:-33deg;--r:-8deg">r</span><span class="ch" style="--d:1.29s;--fx:-85%;--fy:38%;--fr:-30deg;--r:-8deg">a</span><span class="ch pop" style="--d:1.36s;--fx:37%;--fy:-58%;--fr:20deg;--r:8deg">z</span><span class="ch" style="--d:1.43s;--fx:-103%;--fy:36%;--fr:-32deg;--r:-8deg">y</span></span>
@@ -393,7 +409,7 @@
   </section>
 
   <div class="strip" aria-hidden="true">
-    <div class="v">Crazy Fruit<i>✺</i>Kommer snart<i>✺</i>Crazy Fruit<i>✺</i>Kommer snart<i>✺</i>Crazy Fruit<i>✺</i>Kommer snart<i>✺</i>Crazy Fruit<i>✺</i>Kommer snart<i>✺</i>Crazy Fruit<i>✺</i>Kommer snart<i>✺</i>Crazy Fruit<i>✺</i>Kommer snart<i>✺</i></div>
+    <div class="v">Crazy Fruit<i></i>Kommer snart<i></i>Crazy Fruit<i></i>Kommer snart<i></i>Crazy Fruit<i></i>Kommer snart<i></i>Crazy Fruit<i></i>Kommer snart<i></i>Crazy Fruit<i></i>Kommer snart<i></i>Crazy Fruit<i></i>Kommer snart<i></i></div>
   </div>
 
   <section class="right">
@@ -410,24 +426,24 @@
       </svg>
     </div>
 
-    <span class="hint" aria-hidden="true"><span class="d">Klikk</span><span class="m">Trykk</span> hvor som helst ✺</span>
+    <span class="hint" aria-hidden="true"><span class="d">Klikk</span><span class="m">Trykk</span> hvor som helst</span>
   </section>
 </main>
 
 <section class="ride" aria-label="Om Crazy Fruit">
   <div class="stick">
-    <div class="label" aria-hidden="true"><span>Crazy Fruit ✺ Nordre Sand</span><span class="pct">00%</span></div>
+    <div class="flood" aria-hidden="true"><i class="ring"></i><i class="fill"></i></div>
+    <div class="label" aria-hidden="true"><span>Crazy Fruit / Nordre Sand</span><span class="pct">00%</span></div>
     <div class="track">
       <span class="big">Ikke</span>
       <span class="big o">helt</span>
       <span class="big p">normal</span>
-      <article class="card" style="--rot:-3deg"><span class="n">01</span><div><h3>Bringebær</h3><p>Fra bringebærfeltene på Nordre Sand Hovedgard.</p></div></article>
+      <article class="card" style="--rot:-3deg"><span class="w">Wanted</span><span class="n">01</span><div><h3>Bringebær</h3><p>Fra bringebærfeltene på Nordre Sand Hovedgard.</p></div></article>
       <span class="big">frukt.</span>
-      <article class="card" style="--rot:2.5deg"><span class="n">02</span><div><h3>Eple</h3><p>Fra epletrærne på gården ved Randsfjorden.</p></div></article>
+      <article class="card" style="--rot:2.5deg"><span class="w">Wanted</span><span class="n">02</span><div><h3>Eple</h3><p>Fra epletrærne på gården ved Randsfjorden.</p></div></article>
       <span class="big o">Fra</span>
       <span class="big p">Randsfjorden</span>
-      <article class="card" style="--rot:-2deg"><span class="n">03</span><div><h3>Kommer snart</h3><p>Nettsiden er under arbeid. Si hei på post@nordresand.no.</p></div></article>
-      <span class="big star">✺</span>
+      <article class="card" style="--rot:-2deg"><span class="w">Wanted</span><span class="n">03</span><div><h3>Kommer snart</h3><p>Nettsiden er under arbeid. Si hei på post@nordresand.no.</p></div></article>
     </div>
     <div class="roller" aria-hidden="true"></div>
     <div class="bar2" aria-hidden="true"></div>
@@ -435,8 +451,8 @@
 </section>
 
 <div class="bands" aria-hidden="true">
-  <div class="band a"><div class="t"><span>Bringebær <i>✺</i></span><span>Eple <i>✺</i></span><span>Randsfjorden <i>✺</i></span><span>Ikke helt normal <i>✺</i></span><span>Bringebær <i>✺</i></span><span>Eple <i>✺</i></span><span>Randsfjorden <i>✺</i></span><span>Ikke helt normal <i>✺</i></span></div></div>
-  <div class="band b"><div class="t"><span>Kommer snart <i>✺</i></span><span>Nordre Sand <i>✺</i></span><span>Crazy Fruit <i>✺</i></span><span>Kommer snart <i>✺</i></span><span>Nordre Sand <i>✺</i></span><span>Crazy Fruit <i>✺</i></span></div></div>
+  <div class="band a"><div class="t"><span>Bringebær<i></i></span><span>Eple<i></i></span><span>Randsfjorden<i></i></span><span>Ikke helt normal<i></i></span><span>Bringebær<i></i></span><span>Eple<i></i></span><span>Randsfjorden<i></i></span><span>Ikke helt normal<i></i></span></div></div>
+  <div class="band b"><div class="t"><span>Kommer snart<i></i></span><span>Nordre Sand<i></i></span><span>Crazy Fruit<i></i></span><span>Kommer snart<i></i></span><span>Nordre Sand<i></i></span><span>Crazy Fruit<i></i></span></div></div>
 </div>
 
 <footer>
@@ -535,7 +551,7 @@
     }
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 6000);
-    if (++count === 12) document.querySelector('.hint').textContent = 'Ok, nå roer vi oss ✺';
+    if (++count === 12) document.querySelector('.hint').textContent = 'Ok, nå roer vi oss';
   });
 
   // ---------- egen musepeker ----------
@@ -562,7 +578,6 @@
   roller.appendChild(rollSvg);
 
   let skew = 0, lastP = 0, sv = 0;
-  const star = ride.querySelector('.star');
   function frame() {
     // musepeker
     if (ring.isConnected) {
@@ -594,10 +609,10 @@
       sv += ((p - lastP) * 900 - sv) * .12; lastP = p;
       const k = Math.max(-18, Math.min(18, sv));
       track.style.transform = `translate3d(${-p * dist}px,-50%,0) skewX(${(-k).toFixed(2)}deg)`;
-      star.style.transform = `rotate(${p * 720}deg)`;
       rollSvg.style.transform = `rotate(${p * 1080}deg)`;
     }
     bar2.style.transform = `scaleX(${p})`;
+    ride.classList.toggle('flip', p > .5);
     pct.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
     requestAnimationFrame(frame);
   }
@@ -621,6 +636,7 @@
     };
     setTimeout(dash, 5200);
   }
+
 })();
 </script>
 </body>
