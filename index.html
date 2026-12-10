@@ -137,6 +137,9 @@
        border-bottom:1px solid rgba(244,241,234,.18);font:400 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;
        position:relative;z-index:5}
   .bar .mid{opacity:.6}
+  .bar .snd{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;padding-bottom:3px;border-bottom:2px solid var(--red)}
+  .bar .snd[aria-pressed="false"]{opacity:.55;border-bottom-color:transparent}
+  .bar .snd:focus-visible{outline:2px solid var(--stone);outline-offset:4px}
   .bar .live{display:inline-flex;align-items:center;gap:9px}
   .bar .live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1s steps(2) infinite}
   @keyframes blink{50%{opacity:0}}
@@ -448,6 +451,7 @@
 <header class="bar">
   <span>Crazy Fruit</span>
   <span class="mid">Nordre Sand Hovedgard — Randsfjorden</span>
+  <button class="snd" type="button" aria-pressed="true">Lyd på</button>
   <span class="live">Kommer snart</span>
 </header>
 
@@ -548,6 +552,45 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ================= LYD (ElevenLabs-lydeffekter) =================
+  // Nettlesere tillater lyd først etter at besøkeren har klikket eller trykket en tast.
+  const sfx = (() => {
+    const names = ['pang', 'rip', 'whoosh', 'boing', 'win', 'tick', 'splat', 'slosh'];
+    let ctx = null, on = localStorage.getItem('cf-sound') !== 'off';
+    const dec = {}, pend = {};
+    // pakk ut lydene med en gang (stille), så de er klare til første klikk
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, off = OAC ? new OAC(2, 1, 44100) : null;
+    names.forEach(n => {
+      pend[n] = fetch('sfx/' + n + '.mp3').then(r => r.arrayBuffer())
+        .then(b => off ? new Promise((ok, no) => off.decodeAudioData(b, ok, no)) : null)
+        .then(d => (dec[n] = d)).catch(() => null);
+    });
+    const unlock = () => {
+      if (!on) return;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    };
+    ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
+    const now = (n, vol, rate) => {
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = dec[n]; src.playbackRate.value = rate; g.gain.value = vol;
+      src.connect(g).connect(ctx.destination); src.start();
+    };
+    const play = (n, vol = 1, rate = 1) => {
+      if (!on || !ctx) return;
+      if (dec[n]) now(n, vol, rate);
+      else if (pend[n]) { const t = performance.now(); pend[n].then(() => { if (dec[n] && performance.now() - t < 900) now(n, vol, rate); }); }
+    };
+    const btn = document.querySelector('.bar .snd');
+    const paint = () => { if (btn) { btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Lyd på' : 'Lyd av'; } };
+    paint();
+    btn?.addEventListener('click', () => { on = !on; localStorage.setItem('cf-sound', on ? 'on' : 'off'); paint(); if (on) { unlock(); setTimeout(() => play('boing', .6), 60); } });
+    return { play };
+  })();
+
   // ================= WESTERN-INTRO =================
   const ww = document.querySelector('.ww');
   const endIntro = () => { document.body.classList.remove('intro-on'); };
@@ -558,12 +601,13 @@
     ['class', 'role', 'aria-label'].forEach(a => m.removeAttribute(a)); mug.prepend(m);
     // klokka tikker mot tolv
     const clock = ww.querySelector('.clock'); let sec = 57;
-    const tick = setInterval(() => { sec++; if (sec >= 60) { clock.textContent = '12:00:00'; clock.classList.add('noon'); clearInterval(tick); } else clock.textContent = '11:59:' + sec; }, 1000);
+    const tick = setInterval(() => { sec++; if (sec >= 60) { clock.textContent = '12:00:00'; clock.classList.add('noon'); clearInterval(tick); } else { clock.textContent = '11:59:' + sec; sfx.play('tick', .45); } }, 1000);
     let fired = false;
     const holes = ww.querySelector('.holes'), hang = ww.querySelector('.poster-hang');
     const hole = (x, y) => { const h = document.createElement('span'); h.className = 'hole'; h.style.left = x + '%'; h.style.top = y + '%'; holes.appendChild(h); };
     function fire(ev) {
       if (fired) return; fired = true;
+      sfx.play('pang', .85);
       clearInterval(tick); clock.textContent = '12:00:00'; clock.classList.add('noon');
       // kulehull: der du klikket på plakaten, ellers tre tilfeldige
       const r = hang.getBoundingClientRect();
@@ -574,7 +618,7 @@
       // plakaten rives i to
       setTimeout(() => {
         const poster = ww.querySelector('.poster'), l = poster.querySelector('.half.l'), rr = l.cloneNode(true);
-        rr.classList.replace('l', 'r'); poster.appendChild(rr); poster.classList.add('split'); holes.style.opacity = 0;
+        rr.classList.replace('l', 'r'); poster.appendChild(rr); poster.classList.add('split'); holes.style.opacity = 0; sfx.play('rip', .6);
       }, 520);
       setTimeout(() => { ww.classList.add('out'); endIntro(); }, 1250);
       setTimeout(() => ww.remove(), 2400);
@@ -600,6 +644,7 @@
   const main = document.querySelector('.mascot.main');
   main?.addEventListener('click', e => {
     main.classList.remove('boing'); void main.offsetWidth; main.classList.add('boing');
+    sfx.play('boing', .7, .9 + Math.random() * .25);
   });
 
   // klikk hvor som helst: rød malingsklatt
@@ -619,7 +664,8 @@
   }
   let count = 0;
   addEventListener('pointerdown', e => {
-    if (e.target.closest('a, .mascot.main, .ride, .ww')) return;
+    if (e.target.closest('a, button, .mascot.main, .ride, .ww, .soon svg')) return;
+    sfx.play('splat', .5, .8 + Math.random() * .5);
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '-100 -100 200 200');
     s.setAttribute('class', 'splat');
@@ -687,7 +733,13 @@
   [[5, 'Bringebærfeltene'], [104, 'Epletrærne'], [205, 'Randsfjorden']].forEach(([z, txt]) => world.push({ t: 'sign', x: 3.1, z, txt }));
   [[48, 'Spor 01'], [150, 'Spor 02'], [250, 'Spor 03']].forEach(([z, txt]) => world.push({ t: 'poster', x: -3.1, z, txt }));
   world.sort((a, b) => b.z - a.z);
+  let chaseP = null;
   function chase(p) {
+    const prevP = chaseP === null ? p : chaseP; chaseP = p;
+    const crossed = x => prevP < x && p >= x;
+    misses.forEach(([a, b]) => { if (crossed(a + (b - a) * .03)) sfx.play('whoosh', .55); if (crossed(a + (b - a) * .45)) sfx.play('boing', .45, 1.15); });
+    if (crossed(CATCH[0] + .005)) sfx.play('whoosh', .7, .9);
+    if (crossed(.9)) sfx.play('win', .8);
     const W = innerWidth, H = innerHeight, now = performance.now(), dpr = Math.min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -849,11 +901,13 @@
     const svgS = soon.querySelector('svg'), wave = soon.querySelector('.wave'), sp = soon.querySelector('.sp'),
           sbar = soon.querySelector('.meta .bar i');
     const N = 90, hgt = new Float32Array(N + 1), vel = new Float32Array(N + 1);
-    let lastX = null, lastY = null;
+    let lastX = null, lastY = null, lastSlosh = 0;
     const poke = (cx, dy, dx) => {
       const r = svgS.getBoundingClientRect(), x = (cx - r.left) / r.width * 1600, i0 = Math.round(x / 1600 * N);
       const push = Math.max(-40, Math.min(40, dy * 2.4 + dx * .8));
       for (let j = -3; j <= 3; j++) { const i = i0 + j; if (i >= 0 && i <= N) vel[i] += push * (1 - Math.abs(j) / 4); }
+      const tn = performance.now();
+      if (Math.abs(push) > 14 && tn - lastSlosh > 380) { lastSlosh = tn; sfx.play('slosh', Math.min(.6, Math.abs(push) / 60), .85 + Math.random() * .35); }
     };
     svgS.addEventListener('pointermove', e => {
       if (lastX !== null) poke(e.clientX, e.clientY - lastY, Math.abs(e.clientX - lastX) * Math.sign(Math.sin(e.clientX / 40)));
