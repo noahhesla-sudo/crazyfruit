@@ -258,7 +258,7 @@
   @keyframes dash{from{transform:translateX(-30vw) rotate(-12deg)}to{transform:translateX(130vw) rotate(10deg)}}
 
   /* ---------- scroll-seksjon: ord på tvers ---------- */
-  .ride{height:420vh;position:relative;background:var(--navy)}
+  .ride{height:600vh;position:relative;background:var(--navy)}
   .ride .stick{position:sticky;top:0;height:100vh;overflow:hidden;color:var(--stone)}
   .ride .track{position:absolute;top:50%;left:0;display:flex;align-items:center;gap:6vw;padding:0 8vw;
                transform:translate3d(0,-50%,0);will-change:transform}
@@ -271,8 +271,21 @@
   .ride .card .n{font:400 clamp(70px,8vw,120px)/.8 var(--display);color:var(--red)}
   .ride .card h3{font:400 clamp(30px,3.2vw,48px)/.95 var(--display);text-transform:uppercase;margin:0 0 12px}
   .ride .card p{margin:0;font-size:15px;line-height:1.45;opacity:.85}
-  .ride .roller{position:absolute;bottom:6vh;left:50%;width:clamp(110px,14vh,170px);aspect-ratio:1;margin-left:calc(clamp(110px,14vh,170px)/-2)}
-  .ride .roller svg{width:100%;height:100%;overflow:visible}
+  .ride .runner{position:absolute;left:0;top:0;width:clamp(110px,16vh,190px);aspect-ratio:1;will-change:transform}
+  .ride .runner svg{width:100%;height:100%;overflow:visible;transform-origin:50% 90%}
+  .ride .bubble{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-6px);white-space:nowrap;background:#efe6d2;color:var(--navy);
+                font:400 clamp(14px,1.4vw,20px)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:9px 14px;border-radius:14px;opacity:0;transition:opacity .2s}
+  .ride .bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#efe6d2}
+  .ride .rope{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+  .ride .rope path,.ride .rope ellipse{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}
+  .ride .caught{position:absolute;left:50%;top:12vh;z-index:3;transform:translateX(-50%);text-align:center;opacity:0;pointer-events:none;width:90vw}
+  .ride .caught.on{pointer-events:auto}
+  .ride .caught .st{display:inline-block;border:7px solid var(--red);border-radius:12px;padding:12px 30px 6px;color:var(--red);
+                    font:400 clamp(56px,9vw,140px)/1 "Rye",Georgia,serif;text-transform:uppercase;transform:rotate(-8deg)}
+  .ride .caught p{font:400 clamp(20px,2.4vw,36px)/1.1 var(--display);text-transform:uppercase;margin:clamp(30px,4vw,56px) 0 22px}
+  .ride .caught .btn{display:inline-block;color:var(--navy);border-color:var(--red)}
+  .ride .caught .btn:hover{color:var(--paper)}
+  .ride .card .n{font-size:clamp(46px,5vw,76px)!important}
   .ride .bar2{position:absolute;left:0;bottom:0;height:8px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
   .ride .label{position:absolute;top:3vh;left:3vw;right:3vw;display:flex;color:var(--paper);justify-content:space-between;
                font:400 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
@@ -290,7 +303,7 @@
   .ride.flip .flood .ring{transition-delay:0s}
   .ride.flip .flood .fill{transition-delay:.16s}
   .ride.flip .flood i{clip-path:circle(75% at 50% 50%)}
-  .ride .track,.ride .roller,.ride .label,.ride .bar2{z-index:1}
+  .ride .track,.ride .runner,.ride .label,.ride .bar2{z-index:1}
   .ride .stick,.ride .big,.ride .label{transition:color .4s .35s,-webkit-text-stroke-color .4s .35s}
   .ride.flip .stick{color:var(--navy)}
   .ride.flip .big.p,.ride.flip .label{color:var(--navy)}
@@ -313,12 +326,14 @@
     .hint .d{display:none}.hint .m{display:inline}
     .mascot-wrap{width:78vw}
     .bands{height:150px}
-    .ride{height:520vh}
+    .ride{height:680vh}
+    .ride .caught{top:16vh}
     .ride .big{font-size:34vh}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
     .ww{display:none}
+    .ride .rope,.ride .runner{display:none}.ride .caught{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:8vh auto 0}
     .ride{height:auto}.ride .stick{position:relative;height:auto;padding:12vh 0}.ride .track{position:relative;top:0;transform:none;flex-wrap:wrap}
   }
 </style>
@@ -433,19 +448,24 @@
 <section class="ride" aria-label="Om Crazy Fruit">
   <div class="stick">
     <div class="flood" aria-hidden="true"><i class="ring"></i><i class="fill"></i></div>
-    <div class="label" aria-hidden="true"><span>Crazy Fruit / Nordre Sand</span><span class="pct">00%</span></div>
+    <div class="label" aria-hidden="true"><span>Most wanted / Crazy Fruit</span><span>Avstand <b class="pct">420 m</b></span></div>
     <div class="track">
-      <span class="big">Ikke</span>
-      <span class="big o">helt</span>
-      <span class="big p">normal</span>
-      <article class="card" style="--rot:-3deg"><span class="w">Wanted</span><span class="n">01</span><div><h3>Bringebær</h3><p>Fra bringebærfeltene på Nordre Sand Hovedgard.</p></div></article>
-      <span class="big">frukt.</span>
-      <article class="card" style="--rot:2.5deg"><span class="w">Wanted</span><span class="n">02</span><div><h3>Eple</h3><p>Fra epletrærne på gården ved Randsfjorden.</p></div></article>
-      <span class="big o">Fra</span>
-      <span class="big p">Randsfjorden</span>
-      <article class="card" style="--rot:-2deg"><span class="w">Wanted</span><span class="n">03</span><div><h3>Kommer snart</h3><p>Nettsiden er under arbeid. Si hei på post@nordresand.no.</p></div></article>
+      <span class="big">Most</span>
+      <span class="big o">wanted</span>
+      <article class="card" style="--rot:-3deg"><span class="w">Wanted</span><span class="n">Spor 01</span><div><h3>Bringebærfeltene</h3><p>Sist sett løpende mellom radene på Nordre Sand.</p></div></article>
+      <span class="big p">Etter</span>
+      <span class="big o">den!</span>
+      <article class="card" style="--rot:2.5deg"><span class="w">Wanted</span><span class="n">Spor 02</span><div><h3>Epletrærne</h3><p>Gjemte seg i et epletre. Hatten stakk ut.</p></div></article>
+      <span class="big">Nesten</span>
+      <article class="card" style="--rot:-2deg"><span class="w">Wanted</span><span class="n">Spor 03</span><div><h3>Randsfjorden</h3><p>Ingen steder å løpe nå.</p></div></article>
     </div>
-    <div class="roller" aria-hidden="true"></div>
+    <svg class="rope" aria-hidden="true"><path class="line"/><ellipse class="loop"/></svg>
+    <div class="runner" aria-hidden="true"><span class="bubble">Ta meg hvis du kan!</span></div>
+    <div class="caught">
+      <span class="st">Fanget!</span>
+      <p>Endelig. Crazy Fruit kommer snart.</p>
+      <a class="btn" href="mailto:post@nordresand.no">Si hei →</a>
+    </div>
     <div class="bar2" aria-hidden="true"></div>
   </div>
 </section>
@@ -571,13 +591,63 @@
   const word = document.querySelector('.word');
   const chars = [...document.querySelectorAll('.word .ch')];
   const ride = document.querySelector('.ride'), track = ride.querySelector('.track'),
-        bar2 = ride.querySelector('.bar2'), pct = ride.querySelector('.pct'), roller = ride.querySelector('.roller');
+        bar2 = ride.querySelector('.bar2'), pct = ride.querySelector('.pct'), runner = ride.querySelector('.runner'), bubble = ride.querySelector('.bubble'),
+        rope = ride.querySelector('.rope'), line = rope.querySelector('.line'), loop = rope.querySelector('.loop'), caught = ride.querySelector('.caught');
   // figuren triller med i scroll-seksjonen
   const mainSvg = document.querySelector('.mascot.main');
   const rollSvg = mainSvg.cloneNode(true); rollSvg.removeAttribute('class'); rollSvg.setAttribute('aria-hidden', 'true'); rollSvg.removeAttribute('role'); rollSvg.removeAttribute('aria-label');
-  roller.appendChild(rollSvg);
+  runner.prepend(rollSvg);
 
   let skew = 0, lastP = 0, sv = 0;
+
+  // ---------- jakten: figuren løper, lassoen bommer, til slutt fanget ----------
+  const cl = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+  const ez = t => 1 - Math.pow(1 - t, 3);
+  const misses = [[.16, .27], [.4, .51], [.62, .72]], CATCH = [.8, .88];
+  const lines = [[0, .12, 'Ta meg hvis du kan!'], [.22, .3, 'Bom!'], [.31, .39, 'For treg!'], [.46, .54, 'Hihi! Bom igjen!'],
+                 [.67, .75, 'Bom! Haha!'], [.75, .8, 'Ok … litt sliten nå'], [.9, 1.01, 'Ok, ok. Du vant.']];
+  function chase(p) {
+    const W = innerWidth, H = innerHeight, S = runner.offsetWidth, now = performance.now();
+    const caughtT = cl(p, CATCH[0], CATCH[1]);
+    // figuren løper unna, mot høyre, og bremser når den blir fanget
+    let x = W * .66 + Math.sin(p * 24) * W * .1, y = H - S - H * .07;
+    x = x + (W * .5 - S / 2 - x) * ez(cl(p, .76, .84));
+    // hopp over lassoen
+    let jump = 0;
+    misses.forEach(([a, b]) => { jump = Math.max(jump, Math.sin(Math.PI * cl(cl(p, a, b), .3, .75))); });
+    y -= jump * H * .2;
+    const running = p < CATCH[0] + .02;
+    const bob = running ? Math.abs(Math.sin(now / 85)) * S * .07 : 0;
+    const wig = p > CATCH[1] && p < .93 ? Math.sin(now / 40) * 6 : 0;
+    runner.style.transform = `translate(${x.toFixed(1)}px,${(y - bob).toFixed(1)}px)`;
+    rollSvg.style.transform = `rotate(${(running ? 9 + Math.sin(now / 85) * 5 : wig) - jump * 20}deg)`;
+    // snakkeboble
+    const l = lines.find(([a, b]) => p >= a && p < b);
+    if (l) bubble.textContent = l[2];
+    bubble.style.opacity = l ? 1 : 0;
+    // lassoen
+    const sx = -30, sy = H * .9, tx0 = x + S / 2, ty0 = H - S * .45 - H * .07;
+    let f = 0, r = S * .75, show = false, tx = tx0, ty = ty0;
+    misses.forEach(([a, b]) => {
+      const t = cl(p, a, b);
+      if (t > 0 && t < 1) { show = true; f = t < .55 ? ez(t / .55) : 1 - ez((t - .55) / .45); }
+    });
+    if (p > CATCH[0]) { show = true; f = ez(caughtT); r = S * (.75 - .3 * cl(p, CATCH[1], CATCH[1] + .03)); ty = H - S * .5 - H * .07; }
+    rope.style.opacity = show ? 1 : 0;
+    if (show) {
+      rope.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const lx = sx + (tx - sx) * f, ly = sy + (ty - sy) * f;
+      line.setAttribute('d', `M${sx} ${sy} Q${(sx + lx) / 2} ${Math.min(sy, ly) - H * .3 * Math.sin(Math.PI * Math.min(f, .999))} ${lx - r} ${ly}`);
+      loop.setAttribute('cx', lx); loop.setAttribute('cy', ly);
+      loop.setAttribute('rx', r); loop.setAttribute('ry', r * .38);
+    }
+    // FANGET!
+    const c = cl(p, .9, .95);
+    caught.style.opacity = c;
+    caught.style.transform = `translateX(-50%) scale(${1.6 - ez(c) * .6})`;
+    caught.classList.toggle('on', c > .5);
+  }
+
   function frame() {
     // musepeker
     if (ring.isConnected) {
@@ -608,12 +678,14 @@
       const dist = track.scrollWidth - innerWidth;
       sv += ((p - lastP) * 900 - sv) * .12; lastP = p;
       const k = Math.max(-18, Math.min(18, sv));
-      track.style.transform = `translate3d(${-p * dist}px,-50%,0) skewX(${(-k).toFixed(2)}deg)`;
-      rollSvg.style.transform = `rotate(${p * 1080}deg)`;
+      const pt = cl(p, 0, .86);
+      track.style.transform = `translate3d(${-pt * dist}px,-50%,0) skewX(${(-k).toFixed(2)}deg)`;
+      track.style.opacity = 1 - cl(p, .86, .92) * .88;
+      chase(p);
     }
     bar2.style.transform = `scaleX(${p})`;
     ride.classList.toggle('flip', p > .5);
-    pct.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
+    pct.textContent = Math.round((1 - cl(p, 0, .9)) * 420) + ' m';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
