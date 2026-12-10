@@ -290,7 +290,19 @@
   .ride .card .w{font-size:clamp(24px,2.2vw,34px)!important}
   .ride .card h3{font-size:clamp(20px,1.9vw,30px)!important;margin-bottom:6px!important}
   .ride .card p{font-size:13px!important}
-  /* reisen: landskap i lag som suser forbi */
+  /* førstepersonsjakt */
+  .ride .world{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .ride .stick .runner{width:100px;transform-origin:0 0;z-index:2}
+  .ride .rope{z-index:3}
+  .ride .stick > .bubble{bottom:auto;left:0;top:0;z-index:3;transform:none}
+  .ride .stick > .bubble::after{left:50%}
+  .ride .thought{position:absolute;top:14vh;left:5vw;right:5vw;margin:0;text-align:center;z-index:3;font:400 clamp(26px,4vw,62px)/1 var(--display);
+                 text-transform:uppercase;color:var(--paper);opacity:0;transition:opacity .25s,color .4s .35s;letter-spacing:.01em}
+  .ride.flip .thought{color:var(--navy)}
+  .ride .hands{position:absolute;left:0;bottom:-2vh;width:100%;height:44vh;z-index:4;pointer-events:none;overflow:visible}
+  .ride .caught{z-index:5}
+  .ride .label{z-index:6}
+  /* (gammel) reisen: landskap i lag som suser forbi */
   .ride .land{position:absolute;inset:0;pointer-events:none}
   .ride .layer{position:absolute;left:0;bottom:9vh;will-change:transform;overflow:visible}
   .ride .layer.far{height:30vh;opacity:.22}
@@ -359,7 +371,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
     .ww{display:none}
-    .ride .rope,.ride .runner,.ride .land,.ride .chaser{display:none}.ride .caught{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:8vh auto 0}
+    .ride .rope,.ride .runner,.ride .world,.ride .hands,.ride .thought,.ride .stick > .bubble{display:none}.ride .caught{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:8vh auto 0}
     .ride{height:auto}.ride .stick{position:relative;height:auto;padding:12vh 0}.ride .track{position:relative;top:0;transform:none;flex-wrap:wrap}
   }
 </style>
@@ -475,29 +487,19 @@
   <div class="stick">
     <div class="flood" aria-hidden="true"><i class="ring"></i><i class="fill"></i></div>
     <div class="label" aria-hidden="true"><span>Most wanted / Crazy Fruit</span><span>Avstand <b class="pct">420 m</b></span></div>
-    <div class="land" aria-hidden="true"><svg class="layer far" viewBox="0 0 3200 300" style="width:320.0vh" aria-hidden="true"><path fill="currentColor" d="M0 300V190h140l40-50h170l50 70h120l60-90h200l40 60h160l30-40h190l50 80h140l60-110h220l40 70h150l40-40h200l60 90h150l40-60h180l50 50h200l50-80h180l40 70h160V300z"/></svg><svg class="layer mid" viewBox="0 0 6400 400" style="width:640.0vh" aria-hidden="true"><g fill="currentColor"><path d="M120 400v-110q0-12 10-12t10 12v110zM120 339.5h-14q-8 0-8-8v-26q0-8 6-8t6 8v18h10zM140 323.0h14v-22q0-8 6-8t6 8v30q0 8-8 8h-18z"/><path d="M520 400v-80q0-12 10-12t10 12v80zM520 356.0h-14q-8 0-8-8v-26q0-8 6-8t6 8v18h10zM540 344.0h14v-22q0-8 6-8t6 8v30q0 8-8 8h-18z"/><rect x="326" y="250" width="8" height="150"/><rect x="190.0" y="232" width="280" height="46" rx="4"/><text x="330" y="266" text-anchor="middle" fill="var(--navy)" class="sg">Bringebærfeltene →</text><ellipse cx="620" cy="372.1" rx="38" ry="31"/><ellipse cx="694" cy="368.5" rx="38" ry="35"/><ellipse cx="768" cy="373.9" rx="38" ry="29"/><ellipse cx="842" cy="367.6" rx="38" ry="36"/><ellipse cx="916" cy="376.6" rx="38" ry="26"/><ellipse cx="990" cy="369.4" rx="38" ry="34"/><ellipse cx="1064" cy="372.1" rx="38" ry="31"/><ellipse cx="1138" cy="370.3" rx="38" ry="33"/><ellipse cx="1212" cy="373.0" rx="38" ry="30"/><ellipse cx="1286" cy="370.3" rx="38" ry="33"/><ellipse cx="1360" cy="371.2" rx="38" ry="32"/><ellipse cx="1434" cy="369.4" rx="38" ry="34"/><ellipse cx="1508" cy="370.3" rx="38" ry="33"/><ellipse cx="1582" cy="373.0" rx="38" ry="30"/><ellipse cx="1656" cy="376.6" rx="38" ry="26"/><ellipse cx="1730" cy="374.8" rx="38" ry="28"/><ellipse cx="1804" cy="371.2" rx="38" ry="32"/><ellipse cx="1878" cy="372.1" rx="38" ry="31"/><ellipse cx="1952" cy="367.6" rx="38" ry="36"/><ellipse cx="2026" cy="374.8" rx="38" ry="28"/><ellipse cx="2100" cy="368.5" rx="38" ry="35"/><ellipse cx="2174" cy="371.2" rx="38" ry="32"/><ellipse cx="2248" cy="373.9" rx="38" ry="29"/><ellipse cx="2322" cy="375.7" rx="38" ry="27"/><ellipse cx="2396" cy="368.5" rx="38" ry="35"/><rect x="2460" y="330" width="8" height="70"/><rect x="2524" y="330" width="8" height="70"/><rect x="2588" y="330" width="8" height="70"/><rect x="2652" y="330" width="8" height="70"/><rect x="2716" y="330" width="8" height="70"/><rect x="2460" y="346" width="320" height="6"/><rect x="2460" y="372" width="320" height="6"/><rect x="2896" y="250" width="8" height="150"/><rect x="2805.0" y="232" width="190" height="46" rx="4"/><text x="2900" y="266" text-anchor="middle" fill="var(--navy)" class="sg">Epletrærne →</text><rect x="3071" y="209.5" width="18" height="190.5"/><circle cx="3080" cy="209.5" r="81"/><circle cx="3031.4" cy="237.85" r="44.550000000000004"/><circle cx="3128.6" cy="237.85" r="44.550000000000004"/><rect x="3321" y="207.0" width="18" height="193.0"/><circle cx="3330" cy="207.0" r="86"/><circle cx="3278.4" cy="237.1" r="47.300000000000004"/><circle cx="3381.6" cy="237.1" r="47.300000000000004"/><rect x="3571" y="210.0" width="18" height="190.0"/><circle cx="3580" cy="210.0" r="80"/><circle cx="3532.0" cy="238.0" r="44.0"/><circle cx="3628.0" cy="238.0" r="44.0"/><rect x="3821" y="206.0" width="18" height="194.0"/><circle cx="3830" cy="206.0" r="88"/><circle cx="3777.2" cy="236.8" r="48.400000000000006"/><circle cx="3882.8" cy="236.8" r="48.400000000000006"/><rect x="4071" y="205.5" width="18" height="194.5"/><circle cx="4080" cy="205.5" r="89"/><circle cx="4026.6" cy="236.65" r="48.95"/><circle cx="4133.4" cy="236.65" r="48.95"/><rect x="4321" y="209.5" width="18" height="190.5"/><circle cx="4330" cy="209.5" r="81"/><circle cx="4281.4" cy="237.85" r="44.550000000000004"/><circle cx="4378.6" cy="237.85" r="44.550000000000004"/><rect x="4571" y="205.5" width="18" height="194.5"/><circle cx="4580" cy="205.5" r="89"/><circle cx="4526.6" cy="236.65" r="48.95"/><circle cx="4633.4" cy="236.65" r="48.95"/><rect x="4856" y="250" width="8" height="150"/><rect x="4750.0" y="232" width="220" height="46" rx="4"/><text x="4860" y="266" text-anchor="middle" fill="var(--navy)" class="sg">Randsfjorden →</text><rect x="5000" y="336" width="1400" height="64" opacity=".35"/><path d="M5000 336c120-60 260-90 420-70s300 50 480 10 330-30 500 0v60H5000z" opacity=".18"/><path d="M5922 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5273 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5425 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5360 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5409 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6053 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5399 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6071 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5817 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6223 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5368 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5129 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5310 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5385 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5498 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5157 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5535 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6126 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5767 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6214 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5368 352q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5824 370q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6294 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5961 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5367 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5410 388q20-10 40 0t40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M5700 330h90l-14 16h-62z"/><rect x="5742" y="270" width="5" height="60"/><path d="M5747 272l36 50h-36z"/></g><g fill="#EB2F33"><circle cx="603" cy="374.1" r="5"/><circle cx="635" cy="352.1" r="5"/><circle cx="598" cy="383.1" r="5"/><circle cx="600" cy="372.1" r="5"/><circle cx="671" cy="373.5" r="5"/><circle cx="681" cy="343.5" r="5"/><circle cx="673" cy="368.5" r="5"/><circle cx="694" cy="345.5" r="5"/><circle cx="747" cy="387.9" r="5"/><circle cx="769" cy="355.9" r="5"/><circle cx="794" cy="388.9" r="5"/><circle cx="749" cy="366.9" r="5"/><circle cx="856" cy="376.6" r="5"/><circle cx="819" cy="375.6" r="5"/><circle cx="853" cy="364.6" r="5"/><circle cx="819" cy="353.6" r="5"/><circle cx="925" cy="366.6" r="5"/><circle cx="908" cy="384.6" r="5"/><circle cx="899" cy="365.6" r="5"/><circle cx="926" cy="377.6" r="5"/><circle cx="1016" cy="386.4" r="5"/><circle cx="975" cy="349.4" r="5"/><circle cx="1001" cy="379.4" r="5"/><circle cx="1004" cy="355.4" r="5"/><circle cx="1044" cy="384.1" r="5"/><circle cx="1083" cy="353.1" r="5"/><circle cx="1074" cy="352.1" r="5"/><circle cx="1077" cy="362.1" r="5"/><circle cx="1155" cy="379.3" r="5"/><circle cx="1139" cy="365.3" r="5"/><circle cx="1141" cy="382.3" r="5"/><circle cx="1141" cy="368.3" r="5"/><circle cx="1201" cy="362.0" r="5"/><circle cx="1230" cy="366.0" r="5"/><circle cx="1191" cy="387.0" r="5"/><circle cx="1205" cy="384.0" r="5"/><circle cx="1281" cy="391.3" r="5"/><circle cx="1288" cy="363.3" r="5"/><circle cx="1298" cy="349.3" r="5"/><circle cx="1267" cy="377.3" r="5"/><circle cx="1344" cy="368.2" r="5"/><circle cx="1343" cy="378.2" r="5"/><circle cx="1360" cy="349.2" r="5"/><circle cx="1376" cy="351.2" r="5"/><circle cx="1444" cy="363.4" r="5"/><circle cx="1429" cy="387.4" r="5"/><circle cx="1430" cy="381.4" r="5"/><circle cx="1439" cy="380.4" r="5"/><circle cx="1486" cy="350.3" r="5"/><circle cx="1499" cy="375.3" r="5"/><circle cx="1526" cy="387.3" r="5"/><circle cx="1486" cy="348.3" r="5"/><circle cx="1597" cy="387.0" r="5"/><circle cx="1599" cy="379.0" r="5"/><circle cx="1574" cy="375.0" r="5"/><circle cx="1598" cy="373.0" r="5"/><circle cx="1659" cy="380.6" r="5"/><circle cx="1640" cy="365.6" r="5"/><circle cx="1661" cy="361.6" r="5"/><circle cx="1643" cy="376.6" r="5"/><circle cx="1751" cy="369.8" r="5"/><circle cx="1729" cy="379.8" r="5"/><circle cx="1735" cy="359.8" r="5"/><circle cx="1714" cy="382.8" r="5"/><circle cx="1813" cy="364.2" r="5"/><circle cx="1786" cy="374.2" r="5"/><circle cx="1813" cy="364.2" r="5"/><circle cx="1823" cy="373.2" r="5"/><circle cx="1895" cy="373.1" r="5"/><circle cx="1866" cy="358.1" r="5"/><circle cx="1857" cy="360.1" r="5"/><circle cx="1861" cy="363.1" r="5"/><circle cx="1940" cy="339.6" r="5"/><circle cx="1957" cy="376.6" r="5"/><circle cx="1937" cy="355.6" r="5"/><circle cx="1944" cy="339.6" r="5"/><circle cx="2026" cy="388.8" r="5"/><circle cx="2023" cy="390.8" r="5"/><circle cx="2020" cy="362.8" r="5"/><circle cx="2044" cy="386.8" r="5"/><circle cx="2115" cy="384.5" r="5"/><circle cx="2121" cy="344.5" r="5"/><circle cx="2103" cy="390.5" r="5"/><circle cx="2117" cy="376.5" r="5"/><circle cx="2173" cy="372.2" r="5"/><circle cx="2173" cy="353.2" r="5"/><circle cx="2178" cy="387.2" r="5"/><circle cx="2173" cy="350.2" r="5"/><circle cx="2226" cy="365.9" r="5"/><circle cx="2250" cy="362.9" r="5"/><circle cx="2229" cy="373.9" r="5"/><circle cx="2260" cy="355.9" r="5"/><circle cx="2296" cy="365.7" r="5"/><circle cx="2330" cy="362.7" r="5"/><circle cx="2319" cy="357.7" r="5"/><circle cx="2300" cy="369.7" r="5"/><circle cx="2394" cy="350.5" r="5"/><circle cx="2410" cy="357.5" r="5"/><circle cx="2392" cy="379.5" r="5"/><circle cx="2393" cy="371.5" r="5"/><circle cx="3033" cy="215.5" r="9"/><circle cx="3078" cy="214.5" r="9"/><circle cx="3080" cy="192.5" r="9"/><circle cx="3029" cy="171.5" r="9"/><circle cx="3032" cy="248.5" r="9"/><circle cx="3062" cy="247.5" r="9"/><circle cx="3386" cy="234.0" r="9"/><circle cx="3305" cy="212.0" r="9"/><circle cx="3269" cy="172.0" r="9"/><circle cx="3356" cy="164.0" r="9"/><circle cx="3270" cy="243.0" r="9"/><circle cx="3340" cy="228.0" r="9"/><circle cx="3609" cy="188.0" r="9"/><circle cx="3586" cy="201.0" r="9"/><circle cx="3636" cy="176.0" r="9"/><circle cx="3565" cy="183.0" r="9"/><circle cx="3588" cy="224.0" r="9"/><circle cx="3619" cy="219.0" r="9"/><circle cx="3819" cy="221.0" r="9"/><circle cx="3811" cy="246.0" r="9"/><circle cx="3823" cy="247.0" r="9"/><circle cx="3864" cy="237.0" r="9"/><circle cx="3820" cy="168.0" r="9"/><circle cx="3894" cy="206.0" r="9"/><circle cx="4018" cy="144.5" r="9"/><circle cx="4082" cy="201.5" r="9"/><circle cx="4077" cy="165.5" r="9"/><circle cx="4099" cy="198.5" r="9"/><circle cx="4100" cy="187.5" r="9"/><circle cx="4031" cy="169.5" r="9"/><circle cx="4298" cy="213.5" r="9"/><circle cx="4294" cy="196.5" r="9"/><circle cx="4295" cy="214.5" r="9"/><circle cx="4348" cy="231.5" r="9"/><circle cx="4376" cy="153.5" r="9"/><circle cx="4330" cy="236.5" r="9"/><circle cx="4532" cy="247.5" r="9"/><circle cx="4541" cy="190.5" r="9"/><circle cx="4562" cy="202.5" r="9"/><circle cx="4556" cy="196.5" r="9"/><circle cx="4596" cy="152.5" r="9"/><circle cx="4612" cy="200.5" r="9"/></g></svg><div class="ground"></div></div>
-    <div class="track">
-      <span class="big">Most</span>
-      <span class="big o">wanted</span>
-      <article class="card" style="--rot:-3deg"><span class="w">Wanted</span><span class="n">Spor 01</span><div><h3>Bringebærfeltene</h3><p>Sist sett løpende mellom radene på Nordre Sand.</p></div></article>
-      <span class="big p">Etter</span>
-      <span class="big o">den!</span>
-      <article class="card" style="--rot:2.5deg"><span class="w">Wanted</span><span class="n">Spor 02</span><div><h3>Epletrærne</h3><p>Gjemte seg i et epletre. Hatten stakk ut.</p></div></article>
-      <span class="big">Nesten</span>
-      <article class="card" style="--rot:-2deg"><span class="w">Wanted</span><span class="n">Spor 03</span><div><h3>Randsfjorden</h3><p>Ingen steder å løpe nå.</p></div></article>
-    </div>
+    <canvas class="world" aria-hidden="true"></canvas>
+    <div class="runner" aria-hidden="true"></div>
     <svg class="rope" aria-hidden="true"><path class="line"/><ellipse class="loop"/></svg>
-    <div class="chaser" aria-hidden="true"><span class="du">Du</span>
-      <svg viewBox="0 0 100 150"><g fill="currentColor">
-        <ellipse cx="50" cy="26" rx="40" ry="7"/><path d="M30 26c0-22 8-24 20-24s20 2 20 24z"/>
-        <circle cx="50" cy="42" r="13"/><rect x="38" y="56" width="24" height="44" rx="10"/></g>
-        <path d="M38 62l-14 18" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-        <g class="arm"><path d="M60 62l16-26" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></g>
-        <path d="M40 58h20l-10 10z" fill="#EB2F33"/>
-        <g class="leg l"><path d="M44 96v40" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></g>
-        <g class="leg r"><path d="M56 96v40" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></g>
-      </svg></div>
-    <div class="runner" aria-hidden="true"><span class="bubble">Ta meg hvis du kan!</span></div>
+    <span class="bubble" aria-hidden="true"></span>
+    <p class="thought" aria-hidden="true"></p>
+    <svg class="hands" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <g class="hl"><path d="M40 470L250 262L350 330L210 470z" fill="#639CC5" stroke="#03203D" stroke-width="10" stroke-linejoin="round"/>
+        <ellipse cx="304" cy="262" rx="66" ry="54" transform="rotate(-35 304 262)" fill="#efe6d2" stroke="#03203D" stroke-width="10"/><path d="M300 230L320 140" stroke="#03203D" stroke-width="40" stroke-linecap="round"/><path d="M328 238L366 160" stroke="#03203D" stroke-width="40" stroke-linecap="round"/><path d="M350 258L402 200" stroke="#03203D" stroke-width="40" stroke-linecap="round"/><path d="M272 262L228 210" stroke="#03203D" stroke-width="40" stroke-linecap="round"/><path d="M300 230L320 140" stroke="#efe6d2" stroke-width="30" stroke-linecap="round"/><path d="M328 238L366 160" stroke="#efe6d2" stroke-width="30" stroke-linecap="round"/><path d="M350 258L402 200" stroke="#efe6d2" stroke-width="30" stroke-linecap="round"/><path d="M272 262L228 210" stroke="#efe6d2" stroke-width="30" stroke-linecap="round"/>
+        <ellipse cx="304" cy="262" rx="56" ry="44" transform="rotate(-35 304 262)" fill="#efe6d2"/></g>
+      <g class="hr"><path d="M960 470L760 282L660 340L790 470z" fill="#639CC5" stroke="#03203D" stroke-width="10" stroke-linejoin="round"/>
+        <g class="coil" fill="none" stroke="#EB2F33" stroke-width="11"><ellipse cx="690" cy="250" rx="78" ry="44" transform="rotate(-20 690 250)"/><ellipse cx="700" cy="262" rx="72" ry="40" transform="rotate(-14 700 262)"/><ellipse cx="684" cy="240" rx="80" ry="46" transform="rotate(-26 684 240)"/></g>
+        <circle cx="718" cy="296" r="58" fill="#efe6d2" stroke="#03203D" stroke-width="10"/><path d="M684 270q34-16 68 0" fill="none" stroke="#03203D" stroke-width="7" stroke-linecap="round"/></g>
+    </svg>
     <div class="caught">
       <span class="st">Fanget!</span>
       <p>Endelig. Crazy Fruit kommer snart.</p>
@@ -627,12 +629,11 @@
   // ---------- magnetiske bokstaver + fartsskjev ----------
   const word = document.querySelector('.word');
   const chars = [...document.querySelectorAll('.word .ch')];
-  const ride = document.querySelector('.ride'), track = ride.querySelector('.track'),
+  const ride = document.querySelector('.ride'),
         bar2 = ride.querySelector('.bar2'), pct = ride.querySelector('.pct'), runner = ride.querySelector('.runner'), bubble = ride.querySelector('.bubble'),
         rope = ride.querySelector('.rope'), line = rope.querySelector('.line'), loop = rope.querySelector('.loop'), caught = ride.querySelector('.caught'),
-        far = ride.querySelector('.layer.far'), mid = ride.querySelector('.layer.mid'), ground = ride.querySelector('.ground'),
-        chaser = ride.querySelector('.chaser'), legs = chaser.querySelectorAll('.leg'), arm = chaser.querySelector('.arm');
-  let lastPuff = 0;
+        stick = ride.querySelector('.stick'), cv = ride.querySelector('.world'), ctx = cv.getContext('2d'), thought = ride.querySelector('.thought'),
+        hl = ride.querySelector('.hl'), hr = ride.querySelector('.hr'), coil = ride.querySelector('.coil');
   // figuren triller med i scroll-seksjonen
   const mainSvg = document.querySelector('.mascot.main');
   const rollSvg = mainSvg.cloneNode(true); rollSvg.removeAttribute('class'); rollSvg.setAttribute('aria-hidden', 'true'); rollSvg.removeAttribute('role'); rollSvg.removeAttribute('aria-label');
@@ -640,63 +641,137 @@
 
   let skew = 0, lastP = 0, sv = 0;
 
-  // ---------- jakten: figuren løper, lassoen bommer, til slutt fanget ----------
+  // ---------- jakten i førsteperson: du løper etter Crazy Fruit ----------
   const cl = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const ez = t => 1 - Math.pow(1 - t, 3);
-  const misses = [[.16, .27], [.4, .51], [.62, .72]], CATCH = [.8, .88];
-  const lines = [[0, .12, 'Ta meg hvis du kan!'], [.22, .3, 'Bom!'], [.31, .39, 'For treg!'], [.46, .54, 'Hihi! Bom igjen!'],
-                 [.67, .75, 'Bom! Haha!'], [.75, .8, 'Ok … litt sliten nå'], [.9, 1.01, 'Ok, ok. Du vant.']];
+  const misses = [[.16, .27], [.4, .51], [.62, .72]], CATCH = [.8, .88], LEN = 300;
+  const says = [[0, .12, 'Ta meg hvis du kan!'], [.22, .3, 'Bom!'], [.46, .54, 'Hihi! Bom igjen!'], [.67, .75, 'Haha! For treg!'],
+                [.75, .81, 'Ok … litt sliten nå'], [.84, .9, 'Ok, ok. Du vant.']];
+  const thinks = [[.01, .1, 'Der er den. Crazy Fruit.'], [.1, .16, 'Jeg MÅ ha den.'], [.27, .35, 'Neeei! Den hoppet!'],
+                  [.35, .4, 'Fokus. Ikke spis bringebær nå.'], [.51, .6, 'Bom igjen?!'], [.6, .66, 'Den lukter så godt …'],
+                  [.72, .8, 'Nå eller aldri.'], [.8, .89, 'NÅ!']];
+  // verden: ting langs veien (x = sideveis, z = hvor langt fram)
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const world = [];
+  for (let z = 6; z < 100; z += 2.6) for (const sd of [-1, 1]) world.push({ t: 'bush', x: sd * (3.4 + rnd() * 4), z: z + rnd(), b: [0, 1, 2, 3].map(() => [rnd() - .5, rnd() - .5]) });
+  for (let z = 100; z < 112; z += 2) for (const sd of [-1, 1]) world.push({ t: 'post', x: sd * 3.2, z });
+  for (let z = 114; z < 200; z += 6) for (const sd of [-1, 1]) world.push({ t: 'tree', x: sd * (4.2 + rnd() * 3), z: z + rnd() * 2, b: [0, 1, 2, 3, 4, 5].map(() => [rnd() - .5, rnd() - .5]) });
+  for (let z = 215; z < 320; z += 9) world.push({ t: 'cactus', x: 4 + rnd() * 5, z });
+  for (let z = 206; z < 320; z += 1.6) world.push({ t: 'wave', x: -6 - rnd() * 30, z });
+  world.push({ t: 'boat', x: -16, z: 262 });
+  [[5, 'Bringebærfeltene'], [104, 'Epletrærne'], [205, 'Randsfjorden']].forEach(([z, txt]) => world.push({ t: 'sign', x: 3.1, z, txt }));
+  [[48, 'Spor 01'], [150, 'Spor 02'], [250, 'Spor 03']].forEach(([z, txt]) => world.push({ t: 'poster', x: -3.1, z, txt }));
+  world.sort((a, b) => b.z - a.z);
   function chase(p) {
-    const W = innerWidth, H = innerHeight, S = runner.offsetWidth, now = performance.now();
-    const caughtT = cl(p, CATCH[0], CATCH[1]);
-    // figuren løper unna, mot høyre, og bremser når den blir fanget
-    const G = H * .09;
-    let x = W * .64 + Math.sin(p * 24) * W * .08, y = H - S - G + S * .03;
-    x = x + (W * .5 - S / 2 - x) * ez(cl(p, .76, .84));
-    // hopp over lassoen
-    let jump = 0;
-    misses.forEach(([a, b]) => { jump = Math.max(jump, Math.sin(Math.PI * cl(cl(p, a, b), .3, .75))); });
-    y -= jump * H * .2;
-    const running = p < CATCH[0] + .02;
-    const bob = running ? Math.abs(Math.sin(now / 85)) * S * .07 : 0;
-    const wig = p > CATCH[1] && p < .93 ? Math.sin(now / 40) * 6 : 0;
-    runner.style.transform = `translate(${x.toFixed(1)}px,${(y - bob).toFixed(1)}px)`;
-    rollSvg.style.transform = `rotate(${(running ? 9 + Math.sin(now / 85) * 5 : wig) - jump * 20}deg)`;
-    // snakkeboble
-    const l = lines.find(([a, b]) => p >= a && p < b);
+    const W = innerWidth, H = innerHeight, now = performance.now(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const col = getComputedStyle(stick).color, RED = '#EB2F33', PAPER = '#efe6d2', NAVY = '#03203D';
+    const running = p < CATCH[1], step = running ? Math.sin(now / 85) : 0;
+    const camZ = cl(p, 0, .86) * LEN, camH = 1.6 + Math.abs(step) * .06, F = Math.min(H * .95, W * 1.1);
+    const hy = H * .44 + step * H * .006;
+    const P = (x, y, z) => { const d = z - camZ; if (d < .35) return null; const k = F / d; return [W / 2 + x * k, hy + (camH - y) * k, k]; };
+    // himmel-fjell og bakke
+    ctx.globalAlpha = .18; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, hy);
+    const off = (camZ * 3) % W;
+    for (let i = -1; i <= 8; i++) { const bx = i * W / 6 - off * .3; ctx.lineTo(bx, hy - H * (.04 + .03 * Math.abs(Math.sin(i * 1.7)))); ctx.lineTo(bx + W / 12, hy - H * (.04 + .03 * Math.abs(Math.sin(i * 1.7)))); }
+    ctx.lineTo(W, hy); ctx.fill();
+    ctx.globalAlpha = .08; ctx.fillRect(0, hy, W, H - hy); ctx.globalAlpha = 1;
+    // veien
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.globalAlpha = .5;
+    for (const sd of [-2.2, 2.2]) { const a = P(sd, 0, camZ + .4), b = P(sd, 0, camZ + 400); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    ctx.globalAlpha = .6; ctx.fillStyle = col;
+    for (let z = Math.floor(camZ / 4) * 4 + 4; z < camZ + 90; z += 4) {
+      const a = P(-.07, 0, z), b = P(.07, 0, z), c = P(.07, 0, z + 1.6), d = P(-.07, 0, z + 1.6);
+      if (!a) continue; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.fill();
+    }
+    // fjorden (venstre side)
+    const z1 = Math.max(205, camZ + .4), z2 = Math.min(330, camZ + 160);
+    if (z2 > z1) { const a = P(-4, 0, z1), b = P(-200, 0, z1), c = P(-200, 0, z2), d = P(-4, 0, z2);
+      ctx.globalAlpha = .28; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    // fruktens plass i verden
+    const endT = ez(cl(p, .76, CATCH[1]));
+    let fd = 15 + Math.sin(p * 24) * 3.5; fd += (4.2 - fd) * endT;
+    let jump = 0; misses.forEach(([a, b]) => { jump = Math.max(jump, Math.sin(Math.PI * cl(cl(p, a, b), .3, .75))); });
+    const fx = Math.sin(p * 13) * 1.3 * (1 - endT), fz = camZ + fd;
+    // tegn alt bakfra og fram
+    const fogged = z => Math.max(0, Math.min(1, (camZ + 120 - z) / 40));
+    let drawnFruit = false;
+    const placeFruit = () => {
+      const f = P(fx, 0, fz), k = f[2], px = 1.35 * k, bob = running ? Math.abs(step) * .18 * k : 0, jy = jump * 1.5 * k;
+      const X = f[0] - px / 2, Y = f[1] - px - bob - jy;
+      runner.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${(px / 100).toFixed(4)})`;
+      rollSvg.style.transform = `rotate(${running ? 8 + step * 6 : (p > CATCH[1] && p < .93 ? Math.sin(now / 40) * 5 : 0)}deg)`;
+      fruit.x = f[0]; fruit.top = Y; fruit.px = px; fruit.foot = f[1] - jy;
+    };
+    const fruit = {};
+    for (const o of world) {
+      if (!drawnFruit && o.z < fz) { placeFruit(); drawnFruit = true; }
+      const d = o.z - camZ; if (d < .35 || d > 120) continue;
+      const q = P(o.x, 0, o.z); if (!q) continue; const [x, y, k] = q;
+      ctx.globalAlpha = fogged(o.z); ctx.fillStyle = col;
+      if (o.t === 'bush') {
+        ctx.beginPath(); ctx.ellipse(x, y - .45 * k, .85 * k, .5 * k, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = RED; o.b.forEach(([a, b]) => { ctx.beginPath(); ctx.arc(x + a * 1.2 * k, y - .45 * k + b * .6 * k, .08 * k, 0, 7); ctx.fill(); });
+      } else if (o.t === 'tree') {
+        ctx.fillRect(x - .13 * k, y - 2.2 * k, .26 * k, 2.2 * k);
+        [[0, 3, 1.2], [-.9, 2.5, .75], [.9, 2.5, .75]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(x + a * k, y - b * k, r * k, 0, 7); ctx.fill(); });
+        ctx.fillStyle = RED; o.b.forEach(([a, b]) => { ctx.beginPath(); ctx.arc(x + a * 2 * k, y - (2.9 + b * 1.4) * k, .12 * k, 0, 7); ctx.fill(); });
+      } else if (o.t === 'post') {
+        ctx.fillRect(x - .07 * k, y - 1.1 * k, .14 * k, 1.1 * k);
+        const n = P(o.x, 0, o.z + 2); if (n) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, .07 * k);
+          [.95, .55].forEach(h => { ctx.beginPath(); ctx.moveTo(x, y - h * k); ctx.lineTo(n[0], n[1] - h * n[2]); ctx.stroke(); }); }
+      } else if (o.t === 'cactus') {
+        ctx.fillRect(x - .18 * k, y - 2 * k, .36 * k, 2 * k); ctx.fillRect(x - .7 * k, y - 1.3 * k, .55 * k, .25 * k); ctx.fillRect(x - .7 * k, y - 1.7 * k, .22 * k, .6 * k);
+        ctx.fillRect(x + .15 * k, y - 1 * k, .5 * k, .22 * k); ctx.fillRect(x + .45 * k, y - 1.5 * k, .2 * k, .7 * k);
+      } else if (o.t === 'wave') {
+        ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, .05 * k); ctx.beginPath(); ctx.moveTo(x - .6 * k, y); ctx.quadraticCurveTo(x - .3 * k, y - .15 * k, x, y); ctx.quadraticCurveTo(x + .3 * k, y + .15 * k, x + .6 * k, y); ctx.stroke();
+      } else if (o.t === 'boat') {
+        ctx.beginPath(); ctx.moveTo(x - 1.4 * k, y - .4 * k); ctx.lineTo(x + 1.4 * k, y - .4 * k); ctx.lineTo(x + 1 * k, y); ctx.lineTo(x - 1 * k, y); ctx.fill();
+        ctx.fillRect(x - .04 * k, y - 2.6 * k, .08 * k, 2.2 * k); ctx.beginPath(); ctx.moveTo(x + .06 * k, y - 2.5 * k); ctx.lineTo(x + 1 * k, y - .6 * k); ctx.lineTo(x + .06 * k, y - .6 * k); ctx.fill();
+      } else if (o.t === 'sign' || o.t === 'poster') {
+        const sg = o.t === 'sign', bw = sg ? 2.8 : 1.2, bh = sg ? .7 : 1.6, by = sg ? 2.6 : 2.7;
+        ctx.fillRect(x - .06 * k, y - by * k, .12 * k, by * k);
+        ctx.fillStyle = PAPER; ctx.fillRect(x - bw / 2 * k, y - by * k, bw * k, bh * k);
+        ctx.fillStyle = NAVY; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (sg) { ctx.font = `${.36 * k}px Anton, Impact, sans-serif`; ctx.fillText(o.txt.toUpperCase() + ' →', x, y - (by - bh / 2) * k); }
+        else { ctx.font = `${.2 * k}px Rye, Georgia, serif`; ctx.fillText('WANTED', x, y - (by - .3) * k);
+          ctx.fillStyle = RED; ctx.font = `${.36 * k}px Anton, Impact, sans-serif`; ctx.fillText(o.txt.toUpperCase(), x, y - (by - .95) * k); }
+      }
+    }
+    if (!drawnFruit) placeFruit();
+    ctx.globalAlpha = 1;
+    // fartsstriper når du løper fort
+    const spd = Math.min(1, Math.abs(sv) / 6);
+    if (spd > .05) { ctx.strokeStyle = col; ctx.globalAlpha = spd * .45; ctx.lineWidth = 2; const R0 = Math.max(W, H) * .42;
+      for (let i = 0; i < 26; i++) { const a = i * 2.4 + Math.floor(now / 60) % 7, r1 = R0 + ((i * 37) % 90), r2 = r1 + 60 + spd * 140;
+        ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a) * r1, hy + Math.sin(a) * r1); ctx.lineTo(W / 2 + Math.cos(a) * r2, hy + Math.sin(a) * r2); ctx.stroke(); }
+      ctx.globalAlpha = 1; }
+    // snakkeboble og tanker
+    const l = says.find(([a, b]) => p >= a && p < b);
     if (l) bubble.textContent = l[2];
     bubble.style.opacity = l ? 1 : 0;
-    // lassoen
-    // du løper etter
-    const C = chaser.offsetWidth, CH = C * 1.5, run = p < CATCH[1];
-    const cx = W * .1 + (x - W * .1 - C * 1.6) * ez(cl(p, .78, .9)) * .85 + Math.sin(p * 17) * W * .02;
-    const cy = H - CH - G + C * .1 - (run ? Math.abs(Math.sin(now / 80)) * C * .12 : 0);
-    chaser.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotate(${run ? 6 : 0}deg)`;
-    const sw = run ? Math.sin(now / 80) * 32 : 0;
-    legs[0].style.transform = `rotate(${sw}deg)`; legs[1].style.transform = `rotate(${-sw}deg)`;
-    arm.style.transform = `rotate(${Math.sin(now / 60) * 25}deg)`;
-    // støvskyer bak føttene
-    if (run && now - lastPuff > 140 && Math.abs(sv) > .15) {
-      lastPuff = now;
-      [[x + S * .2, H - G - 10], [cx + C * .2, H - G - 10]].forEach(([px, py]) => {
-        const d = document.createElement('span'); d.className = 'puff'; d.style.left = px + 'px'; d.style.top = py + 'px';
-        runner.parentNode.appendChild(d); setTimeout(() => d.remove(), 720);
-      });
-    }
-    const sx = cx + C * .78, sy = cy + C * .2, tx0 = x + S / 2, ty0 = H - S * .45 - G;
-    let f = 0, r = S * .75, show = false, tx = tx0, ty = ty0;
-    misses.forEach(([a, b]) => {
-      const t = cl(p, a, b);
-      if (t > 0 && t < 1) { show = true; f = t < .55 ? ez(t / .55) : 1 - ez((t - .55) / .45); }
-    });
-    if (p > CATCH[0]) { show = true; f = ez(caughtT); r = S * (.75 - .3 * cl(p, CATCH[1], CATCH[1] + .03)); ty = H - S * .5 - G; }
+    bubble.style.transform = `translate(${fruit.x.toFixed(1)}px,${(fruit.top - 12).toFixed(1)}px) translate(-50%,-100%)`;
+    const t = thinks.find(([a, b]) => p >= a && p < b);
+    if (t) thought.textContent = t[2];
+    thought.style.opacity = t ? 1 : 0;
+    // hendene dine
+    const reach = ez(cl(p, .78, .9)), up = ez(cl(p, .9, .95));
+    hl.style.transform = `translate(${-reach * 30}px,${(step * 16 - reach * 20 + up * 60).toFixed(1)}px)`;
+    hr.style.transform = `translate(0px,${(-step * 16 + up * 40).toFixed(1)}px)`;
+    // lassoen fra hånden din
+    const cr = coil.getBoundingClientRect(), sr = stick.getBoundingClientRect();
+    const sx = cr.left - sr.left + cr.width * .35, sy = cr.top - sr.top + cr.height * .3;
+    let f = 0, show = false, tx = fruit.x, ty = fruit.foot - fruit.px * .08, r = fruit.px * .7;
+    misses.forEach(([a, b]) => { const u = cl(p, a, b); if (u > 0 && u < 1) { show = true; f = u < .55 ? ez(u / .55) : 1 - ez((u - .55) / .45); } });
+    if (p > CATCH[0]) { show = true; f = ez(cl(p, CATCH[0], CATCH[1])); ty = fruit.top + fruit.px * .55; r = fruit.px * (.72 - .26 * cl(p, CATCH[1], CATCH[1] + .03)); }
     rope.style.opacity = show ? 1 : 0;
     if (show) {
       rope.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const lx = sx + (tx - sx) * f, ly = sy + (ty - sy) * f;
-      line.setAttribute('d', `M${sx} ${sy} Q${(sx + lx) / 2} ${Math.min(sy, ly) - H * .3 * Math.sin(Math.PI * Math.min(f, .999))} ${lx - r} ${ly}`);
-      loop.setAttribute('cx', lx); loop.setAttribute('cy', ly);
-      loop.setAttribute('rx', r); loop.setAttribute('ry', r * .38);
+      const lx = sx + (tx - sx) * f, ly = sy + (ty - sy) * f, lr = r * (.3 + .7 * f);
+      line.setAttribute('d', `M${sx} ${sy} Q${(sx + lx) / 2} ${Math.min(sy, ly) - H * .25 * Math.sin(Math.PI * Math.min(f, .999))} ${lx + lr * .7} ${ly}`);
+      loop.setAttribute('cx', lx); loop.setAttribute('cy', ly); loop.setAttribute('rx', lr); loop.setAttribute('ry', lr * .36);
     }
     // FANGET!
     const c = cl(p, .9, .95);
@@ -704,6 +779,7 @@
     caught.style.transform = `translateX(-50%) scale(${1.6 - ez(c) * .6})`;
     caught.classList.toggle('on', c > .5);
   }
+
 
   function frame() {
     // musepeker
@@ -732,17 +808,8 @@
     const rr = ride.getBoundingClientRect(), total = rr.height - innerHeight;
     const p = Math.min(1, Math.max(0, -rr.top / total));
     if (!reduce) {
-      const dist = track.scrollWidth - innerWidth;
       sv += ((p - lastP) * 900 - sv) * .12; lastP = p;
-      const k = Math.max(-18, Math.min(18, sv));
-      const pt = cl(p, 0, .86);
-      track.style.transform = `translate3d(${-pt * dist}px,-50%,0) skewX(${(-k).toFixed(2)}deg)`;
-      track.style.opacity = 1 - cl(p, .86, .92) * .88;
-      const pl = cl(p, 0, .84);
-      mid.style.transform = `translate3d(${-pl * (mid.getBoundingClientRect().width - innerWidth * .7)}px,0,0)`;
-      far.style.transform = `translate3d(${-pl * (far.getBoundingClientRect().width - innerWidth) * .6}px,0,0)`;
-      ground.style.backgroundPosition = `${-p * 9000}px 30%, ${-p * 14000}px 70%`;
-      chase(p);
+      if (rr.top < innerHeight && rr.bottom > 0) chase(p);
     }
     bar2.style.transform = `scaleX(${p})`;
     ride.classList.toggle('flip', p > .5);
