@@ -208,6 +208,23 @@
   @keyframes ghost{0%,100%{transform:translateX(var(--gx));opacity:.35}50%{transform:translateX(calc(var(--gx)*1.5)) translateY(-4%) rotate(-3deg);opacity:.5}}
   .pupil{transition:transform .12s linear}
 
+  /* rømningen: figuren knuser vinduet og stikker av */
+  .right.empty .mascot-wrap{visibility:hidden}
+  .right.empty .hint{opacity:0!important;animation:none}
+  .fled{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;gap:18px;pointer-events:none;opacity:0;transition:opacity .3s}
+  .right.empty .fled{opacity:1;transition-delay:.5s}
+  .fled b{font:400 clamp(60px,8vw,130px)/1 "Rye",Georgia,serif;color:var(--red);border:6px solid var(--red);border-radius:12px;padding:10px 28px 2px;transform:rotate(-7deg)}
+  .fled span{font:400 clamp(16px,1.4vw,22px)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+  .escapee{position:fixed;z-index:60;pointer-events:none;will-change:transform}
+  .escapee svg{width:100%;height:100%;overflow:visible}
+  .escapee .say{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#efe6d2;color:var(--navy);
+                font:400 clamp(14px,1.4vw,20px)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:9px 14px;border-radius:14px;opacity:0}
+  .escapee .say::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#efe6d2}
+  .shard{position:fixed;z-index:59;pointer-events:none;width:0;height:0}
+  .crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .2s}
+  .right.empty .crack{opacity:1}
+  .crack path{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linecap:round;opacity:.55}
+
   /* håndtegnede piler og ring */
   .scribble{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
   .scribble path{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
@@ -273,7 +290,7 @@
   @keyframes dash{from{transform:translateX(-30vw) rotate(-12deg)}to{transform:translateX(130vw) rotate(10deg)}}
 
   /* ---------- scroll-seksjon: ord på tvers ---------- */
-  .ride{height:600vh;position:relative;background:var(--navy)}
+  .ride{height:600vh;position:relative;background:#03203D;--glove:#efe6d2}
   .ride .stick{position:sticky;top:0;height:100vh;overflow:hidden;color:var(--stone)}
   .ride .track{position:absolute;top:33%;left:0;display:flex;align-items:center;gap:6vw;padding:0 8vw;
                transform:translate3d(0,-50%,0);will-change:transform}
@@ -350,7 +367,7 @@
   .ride .flood{position:absolute;inset:0;pointer-events:none}
   .ride .flood i{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
   .ride .flood .ring{background:var(--red);transition-delay:.14s}
-  .ride .flood .fill{background:var(--stone);transition-delay:0s}
+  .ride .flood .fill{background:#F0E5DB;transition-delay:0s}
   .ride.flip .flood .ring{transition-delay:0s}
   .ride.flip .flood .fill{transition-delay:.16s}
   .ride.flip .flood i{clip-path:circle(75% at 50% 50%)}
@@ -361,6 +378,16 @@
   .ride.flip .big.o{-webkit-text-stroke-color:var(--navy)}
   .ride.flip .bar2{background:var(--navy)}
 
+  /* jakt-paletten: Soft Sand / Mocha Green / Watermelon Pink */
+  .ride.flip{--navy:#474329;--stone:#474329;--red:#FC75B4;--paper:#F0E5DB;--glove:#FFF9F3}
+  .ride .hands [fill="#639CC5"]{fill:var(--stone)}
+  .ride .hands [stroke="#03203D"]{stroke:var(--navy)}
+  .ride .hands [stroke="#EB2F33"]{stroke:var(--red)}
+  .ride .hands [fill="#efe6d2"]{fill:var(--glove)}
+  .ride .hands [stroke="#efe6d2"]{stroke:var(--glove)}
+  .ride.flip .bubble{background:#474329;color:#F0E5DB}
+  .ride.flip .bubble::after{border-top-color:#474329}
+  .ride .hands *{transition:fill .4s .35s,stroke .4s .35s}
   .strip i,.band i{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:var(--red);vertical-align:middle;margin:0 .7em;font-size:inherit}
 
   /* ---------- mobil ---------- */
@@ -497,6 +524,7 @@
       </svg>
     </div>
 
+    <p class="fled" aria-hidden="true"><b>Rømt!</b><span>Følg etter ↓</span></p>
     <span class="hint" aria-hidden="true"><span class="d">Klikk</span><span class="m">Trykk</span> hvor som helst</span>
   </section>
 </main>
@@ -640,12 +668,81 @@
     });
   });
 
-  // trykk på figuren: boing
+  // prøv å ta figuren: den knuser vinduet og rømmer (også når du blar ned mot jakten)
   const main = document.querySelector('.mascot.main');
-  main?.addEventListener('click', e => {
-    main.classList.remove('boing'); void main.offsetWidth; main.classList.add('boing');
-    sfx.play('boing', .7, .9 + Math.random() * .25);
-  });
+  const panel = document.querySelector('.right'), wrapEl = document.querySelector('.mascot-wrap');
+  let fled = false, fleeing = false;
+  function crackAt(cx, cy) {
+    let c = panel.querySelector('.crack');
+    if (!c) { c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.setAttribute('class', 'crack'); c.setAttribute('aria-hidden', 'true'); panel.appendChild(c); }
+    const pr = panel.getBoundingClientRect(), x = cx - pr.left, y = cy - pr.top;
+    c.setAttribute('viewBox', `0 0 ${pr.width} ${pr.height}`);
+    let d = '';
+    for (let i = 0; i < 11; i++) {
+      let a = i / 11 * Math.PI * 2 + Math.random() * .4, px = x, py = y; d += `M${x} ${y}`;
+      for (let j = 0; j < 4; j++) { const l = 30 + Math.random() * 70; a += (Math.random() - .5) * .7; px += Math.cos(a) * l; py += Math.sin(a) * l; d += `L${px.toFixed(1)} ${py.toFixed(1)}`; }
+    }
+    for (const r of [26, 58]) { d += `M${x + r} ${y}`; for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2, rr = r * (.8 + Math.random() * .4); d += `L${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; } }
+    c.innerHTML = `<path d="${d}"/>`;
+  }
+  function shards(cx, cy) {
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('div'); el.className = 'shard';
+      const s = 10 + Math.random() * 22, col = Math.random() < .5 ? '#efe6d2' : '#639CC5';
+      el.style.cssText = `left:${cx}px;top:${cy}px;border-left:${s / 2}px solid transparent;border-right:${s / 2}px solid transparent;border-bottom:${s}px solid ${col}`;
+      document.body.appendChild(el);
+      const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
+      el.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 },
+                  { transform: `translate(${Math.cos(a) * v}px,${Math.sin(a) * v - 60}px) rotate(${Math.random() * 720 - 360}deg)`, opacity: 1, offset: .55 },
+                  { transform: `translate(${Math.cos(a) * v * 1.3}px,${Math.sin(a) * v + 260}px) rotate(${Math.random() * 900}deg)`, opacity: 0 }],
+                 { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => el.remove();
+    }
+  }
+  function flee(thenScroll) {
+    if (fled || fleeing || !main) return;
+    const r = main.getBoundingClientRect();
+    if (r.width < 10 || r.bottom < 0 || r.top > innerHeight) return;
+    fleeing = true; fled = true;
+    const esc = document.createElement('div'); esc.className = 'escapee'; esc.setAttribute('aria-hidden', 'true');
+    esc.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    const c = main.cloneNode(true); ['class', 'role', 'aria-label'].forEach(a => c.removeAttribute(a));
+    const say = document.createElement('span'); say.className = 'say'; say.textContent = 'Ta meg hvis du kan!';
+    esc.append(say, c); document.body.appendChild(esc);
+    panel.classList.add('empty');
+    const cx = r.left + r.width / 2, cy = r.top + r.height * .55;
+    sfx.play('boing', .75, .85);
+    // målet: ned mot jakten (venstre side på PC, rett ned på mobil)
+    const W = innerWidth, H = innerHeight, mob = W < 820;
+    const jx = mob ? -r.left - r.width * .1 : -(r.left - W * .12), jy = mob ? -r.top + 60 : -r.top + H * .08;
+    const lx = mob ? W * .5 - r.left - r.width * .35 : -(r.left - W * .30), ly = H * .55 - r.top;
+    setTimeout(() => { crackAt(cx, cy); shards(cx, cy); sfx.play('splat', .6, .6); }, 260);
+    const anim = esc.animate([
+      { transform: 'none', offset: 0 },
+      { transform: 'translate(0,6%) scale(1.18,.78)', offset: .1 },
+      { transform: `translate(${jx * .45}px,${jy * 1.15}px) rotate(-28deg) scale(.95,1.1)`, offset: .26 },
+      { transform: `translate(${jx}px,${jy}px) rotate(-8deg) scale(.8)`, offset: .4 },
+      { transform: `translate(${jx}px,${jy + 10}px) rotate(0) scale(.84,.74)`, offset: .46 },
+      { transform: `translate(${jx}px,${jy}px) scale(.8)`, offset: .5 },
+      { transform: `translate(${jx}px,${jy}px) scale(.8)`, offset: .66 },
+      { transform: `translate(${lx}px,${ly - H * .25}px) rotate(14deg) scale(.7)`, offset: .78 },
+      { transform: `translate(${lx}px,${ly + H * .9}px) rotate(24deg) scale(.55)`, offset: 1 }
+    ], { duration: 2600, easing: 'ease-in-out', fill: 'forwards' });
+    say.animate([{ opacity: 0 }, { opacity: 0, offset: .46 }, { opacity: 1, offset: .5 }, { opacity: 1, offset: .68 }, { opacity: 0, offset: .72 }, { opacity: 0 }], { duration: 2600, fill: 'forwards' });
+    setTimeout(() => sfx.play('whoosh', .6), 2600 * .68);
+    anim.onfinish = () => {
+      esc.remove(); fleeing = false;
+      if (thenScroll) { const rd = document.querySelector('.ride'); scrollTo({ top: rd.offsetTop + innerHeight * .12, behavior: 'smooth' }); }
+    };
+  }
+  main?.addEventListener('click', () => flee(true));
+  if (!reduce) addEventListener('scroll', () => {
+    if (document.body.classList.contains('intro-on')) return;
+    if (!fled) { const r = main.getBoundingClientRect(); if (scrollY > 40 && r.top + r.height * .5 < innerHeight * (innerWidth < 820 ? .44 : .32)) flee(false); }
+    else if (!fleeing && scrollY < 5) {   // tilbake på toppen: figuren lander i vinduet igjen
+      fled = false; panel.classList.remove('empty');
+      wrapEl.style.animation = 'none'; void wrapEl.offsetWidth; wrapEl.style.animation = 'land 1s cubic-bezier(.3,1.6,.45,1) backwards';
+    }
+  }, { passive: true });
 
   // klikk hvor som helst: rød malingsklatt
   const NS = 'http://www.w3.org/2000/svg';
@@ -743,7 +840,8 @@
     const W = innerWidth, H = innerHeight, now = performance.now(), dpr = Math.min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    const col = getComputedStyle(stick).color, RED = '#EB2F33', PAPER = '#efe6d2', NAVY = '#03203D';
+    const cs = getComputedStyle(stick), col = cs.color, fl = ride.classList.contains('flip'),
+      RED = fl ? '#FC75B4' : '#EB2F33', PAPER = fl ? '#FFF9F3' : '#efe6d2', NAVY = fl ? '#474329' : '#03203D';
     const running = p < CATCH[1], step = running ? Math.sin(now / 85) : 0;
     const camZ = cl(p, 0, .86) * LEN, camH = 1.6 + Math.abs(step) * .06, F = Math.min(H * .95, W * 1.1);
     const hy = H * .44 + step * H * .006;
@@ -811,6 +909,7 @@
         const sg = o.t === 'sign', bw = sg ? 2.8 : 1.2, bh = sg ? .7 : 1.6, by = sg ? 2.6 : 2.7;
         ctx.fillRect(x - .06 * k, y - by * k, .12 * k, by * k);
         ctx.fillStyle = PAPER; ctx.fillRect(x - bw / 2 * k, y - by * k, bw * k, bh * k);
+        if (fl) { ctx.strokeStyle = NAVY; ctx.lineWidth = Math.max(1, .04 * k); ctx.strokeRect(x - bw / 2 * k, y - by * k, bw * k, bh * k); }
         ctx.fillStyle = NAVY; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         if (sg) { ctx.font = `${.36 * k}px Anton, Impact, sans-serif`; ctx.fillText(o.txt.toUpperCase() + ' →', x, y - (by - bh / 2) * k); }
         else { ctx.font = `${.2 * k}px Rye, Georgia, serif`; ctx.fillText('WANTED', x, y - (by - .3) * k);
@@ -889,7 +988,7 @@
       if (rr.top < innerHeight && rr.bottom > 0) chase(p);
     }
     bar2.style.transform = `scaleX(${p})`;
-    ride.classList.toggle('flip', p > .5);
+    ride.classList.toggle('flip', p > .002);
     pct.textContent = Math.round((1 - cl(p, 0, .9)) * 420) + ' m';
     requestAnimationFrame(frame);
   }
@@ -947,7 +1046,7 @@
     const hero = document.querySelector('.hero');
     const dash = () => {
       const hr = hero.getBoundingClientRect();
-      if (!document.hidden && hr.bottom > 100) {
+      if (!document.hidden && hr.bottom > 100 && !document.querySelector('.right.empty')) {
         const el = document.createElement('div'); el.className = 'dasher'; el.setAttribute('aria-hidden', 'true');
         el.style.top = (hr.top + 60 + Math.random() * Math.max(80, hr.height - 260)) + 'px';
         const a = mainSvg.cloneNode(true), b = mainSvg.cloneNode(true);
