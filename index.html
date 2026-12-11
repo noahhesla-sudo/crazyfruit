@@ -223,6 +223,8 @@
   .escapee .say{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#efe6d2;color:var(--navy);
                 font:400 clamp(14px,1.4vw,20px)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:9px 14px;border-radius:14px;opacity:0}
   .escapee .say::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#efe6d2}
+  .ride.pre .runner,.ride.pre .stick > .bubble{visibility:hidden}
+  .escapee .say{transition:opacity .15s}
   .shard{position:fixed;z-index:59;pointer-events:none;width:0;height:0}
   .crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .2s}
   .right.empty .crack{opacity:1}
@@ -715,67 +717,85 @@
     const f = svg.cloneNode(true); ['class', 'role', 'aria-label', 'style'].forEach(x => f.removeAttribute(x)); f.classList.add('front');
     fig.append(f, backOf(svg)); return fig;
   }
-  let escEl = null, escAnims = [];
-  function endEscape(thenScroll) {
-    if (!escEl) return;
-    escAnims.forEach(a => a.cancel()); escAnims = []; escEl.remove(); escEl = null; fleeing = false;
-    if (thenScroll) { const rd = document.querySelector('.ride'); scrollTo({ top: rd.offsetTop + innerHeight * .12, behavior: 'smooth' }); }
-  }
-  function flee(thenScroll) {
-    if (fled || fleeing || !main) return;
-    const r = main.getBoundingClientRect();
-    if (r.width < 10 || r.bottom < 0 || r.top > innerHeight) return;
-    fleeing = true; fled = true;
-    const esc = escEl = document.createElement('div'); esc.className = 'escapee'; esc.setAttribute('aria-hidden', 'true');
-    esc.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-    const fig = figure(main);
-    const say = document.createElement('span'); say.className = 'say'; say.textContent = 'Ta meg hvis du kan!';
-    esc.append(say, fig); document.body.appendChild(esc);
-    panel.classList.add('empty');
-    const cx = r.left + r.width / 2, cy = r.top + r.height * .55, W = innerWidth, H = innerHeight, D = 3000;
-    sfx.play('boing', .75, .85);
-    setTimeout(() => { if (escEl === esc) { crackAt(cx, cy); shards(cx, cy); sfx.play('splat', .6, .6); } }, D * .1);
-    // hopp ut og ned: lander nederst på skjermen, foran vinduet
-    const s0 = W < 820 ? .7 : .62;
-    const lx = (W < 820 ? W / 2 : W * .5) - cx, ly = H * .86 - (r.top + r.height * .9) - r.height * (1 - s0) * .1;
-    const up = -Math.min(r.top + 40, H * .18);
-    escAnims.push(esc.animate([
-      { transform: 'none', offset: 0 },
-      { transform: 'translate(0,5%) scale(1.15,.8)', offset: .07 },
-      { transform: `translate(${lx * .35}px,${up}px) rotate(-14deg) scale(${(1 + s0) / 2 + .1})`, offset: .2 },
-      { transform: `translate(${lx}px,${ly}px) rotate(4deg) scale(${s0})`, offset: .33 },
-      { transform: `translate(${lx}px,${ly + 8}px) scale(${s0 * 1.15},${s0 * .8})`, offset: .37 },
-      { transform: `translate(${lx}px,${ly}px) scale(${s0})`, offset: .41 },
-      { transform: `translate(${lx}px,${ly}px) scale(${s0})`, offset: .7 },
-      { transform: `translate(${lx}px,${ly + H * .06}px) scale(${s0 * .8})`, offset: .78 },
-      { transform: `translate(${lx}px,${ly + H * .7}px) scale(${s0 * .45})`, offset: 1 }
-    ], { duration: D, easing: 'ease-in-out', fill: 'forwards' }));
-    // ser på deg og ler, snur seg, og løper
-    escAnims.push(fig.animate([
-      { transform: 'none' }, { transform: 'none', offset: .43 },
-      { transform: 'rotate(-6deg)', offset: .47 }, { transform: 'rotate(6deg)', offset: .51 }, { transform: 'rotate(-6deg)', offset: .55 }, { transform: 'rotate(0)', offset: .59 },
-      { transform: 'scaleX(1)', offset: .62 }, { transform: 'scaleX(.05)', offset: .655 }, { transform: 'scaleX(1)', offset: .69 },
-      { transform: 'translateY(0)', offset: .72 }, { transform: 'translateY(-9%) rotate(-5deg)', offset: .76 }, { transform: 'translateY(0)', offset: .8 },
-      { transform: 'translateY(-9%) rotate(5deg)', offset: .84 }, { transform: 'translateY(0)', offset: .88 }, { transform: 'translateY(-9%) rotate(-5deg)', offset: .92 }, { transform: 'translateY(0)' }
-    ], { duration: D, fill: 'forwards' }));
-    escAnims.push(say.animate([{ opacity: 0 }, { opacity: 0, offset: .41 }, { opacity: 1, offset: .43 }, { opacity: 1, offset: .6 }, { opacity: 0, offset: .62 }, { opacity: 0 }], { duration: D, fill: 'forwards' }));
-    const T = (t, f) => setTimeout(() => { if (escEl === esc) f(); }, D * t);
-    T(.37, () => sfx.play('boing', .4, 1.3));
-    T(.44, () => sfx.play('laugh', .6));
-    T(.655, () => fig.classList.add('away'));
-    T(.7, () => sfx.play('whoosh', .6));
-    escAnims[0].onfinish = () => endEscape(thenScroll);
-  }
-  main?.addEventListener('click', () => flee(true));
-  if (!reduce) addEventListener('scroll', () => {
-    if (document.body.classList.contains('intro-on')) return;
-    if (escEl && document.querySelector('.ride').getBoundingClientRect().top < innerHeight * .75) endEscape(false);
-    if (!fled) { const r = main.getBoundingClientRect(); if (scrollY > 40 && r.top + r.height * .5 < innerHeight * (innerWidth < 820 ? .44 : .32)) flee(false); }
-    else if (!fleeing && scrollY < 5) {   // tilbake på toppen: figuren lander i vinduet igjen
-      fled = false; panel.classList.remove('empty');
-      wrapEl.style.animation = 'none'; void wrapEl.offsetWidth; wrapEl.style.animation = 'land 1s cubic-bezier(.3,1.6,.45,1) backwards';
+  // ---------- rømningen styres av scrollen: den går fram og tilbake med deg ----------
+  // vinduet → hopper ut og lander → ler mot deg → snur seg → løper ned på veien → snur seg og lander der jakten starter
+  const rideEl = document.querySelector('.ride'), runEl = rideEl.querySelector('.runner'), stickEl = rideEl.querySelector('.stick');
+  let esc = null, escFig = null, escSay = null, cracked = false, laughed = false, turned = false;
+  const lerp = (a, b, t) => a + (b - a) * t, seg = (e, a, b) => Math.min(1, Math.max(0, (e - a) / (b - a)));
+  const eio = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, eout = t => 1 - Math.pow(1 - t, 3);
+  let home = null;   // figurens plass i dokumentet
+  const measureHome = () => {
+    if (!wrapEl) return;
+    // layoutposisjon (uten animasjoner/transform), så starten treffer figuren nøyaktig
+    let x = 0, y = 0, el = wrapEl; while (el) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    home = { x, y, w: wrapEl.offsetWidth, h: wrapEl.offsetHeight };
+  };
+  function escapeFrame(now) {
+    requestAnimationFrame(escapeFrame);
+    if (reduce || !main || document.body.classList.contains('intro-on')) return;
+    if (!home) measureHome(); if (!home) return;
+    const W = innerWidth, H = innerHeight, s1 = rideEl.offsetTop;
+    let s0 = Math.max(20, home.y + home.h * .5 - H * .55); if (s1 - s0 < 320) s0 = Math.max(0, s1 - 320);
+    const e = Math.min(1, Math.max(0, (scrollY - s0) / (s1 - s0)));
+    const active = e > 0 && e < 1;
+    rideEl.classList.toggle('pre', e < 1);
+    panel.classList.toggle('empty', e > 0);
+    if (!active) { if (esc) esc.style.display = 'none'; if (e === 0) { cracked = laughed = turned = false; panel.querySelector('.crack')?.remove(); } return; }
+    if (!esc) {
+      esc = document.createElement('div'); esc.className = 'escapee'; esc.setAttribute('aria-hidden', 'true');
+      escFig = figure(main); escSay = document.createElement('span'); escSay.className = 'say';
+      esc.append(escSay, escFig); document.body.appendChild(esc);
     }
-  }, { passive: true });
+    esc.style.display = '';
+    // start: der figuren står i vinduet (følger siden)
+    const S = { x: home.x - scrollX + home.w / 2, y: home.y - scrollY + home.h, w: home.w };
+    // landing: midt på skjermen, litt ned
+    const Lw = Math.min(home.w * .62, W * .5), Lp = { x: W * .5, y: H * .74, w: Lw };
+    // slutt: der løperen står i jakten (følger veien opp)
+    const rr = runEl.getBoundingClientRect(), E = { x: rr.left + rr.width / 2, y: rr.bottom, w: rr.width };
+    let x, y, w, rot = 0, sx = 1, sy = 1, away = false, say = '';
+    if (e < .1) {                                  // spenner seg
+      const t = seg(e, 0, .1); x = S.x; y = S.y; w = S.w; sx = 1 + .16 * t; sy = 1 - .22 * t;
+    } else if (e < .36) {                          // hopper ut, i en bue
+      const t = seg(e, .1, .36), te = eio(t);
+      x = lerp(S.x, Lp.x, te); w = lerp(S.w, Lw, te); y = lerp(S.y, Lp.y, te) - Math.sin(Math.PI * t) * H * .22;
+      rot = Math.sin(Math.PI * t) * -22; sy = 1 + Math.sin(Math.PI * t) * .1; sx = 1 / sy;
+    } else if (e < .42) {                          // lander
+      const t = seg(e, .36, .42); x = Lp.x; y = Lp.y; w = Lw; const q = Math.sin(Math.PI * t); sx = 1 + .18 * q; sy = 1 - .2 * q;
+    } else if (e < .6) {                           // ler mot deg
+      x = Lp.x; y = Lp.y; w = Lw; rot = Math.sin(now / 45) * 8; sy = 1 + Math.abs(Math.sin(now / 45)) * .07; say = 'Hihi! Du får meg aldri!';
+    } else if (e < .67) {                          // snur seg
+      const t = seg(e, .6, .67); x = Lp.x; y = Lp.y; w = Lw; sx = Math.max(.05, Math.abs(1 - 2 * t)); away = t > .5;
+    } else if (e < .92) {                          // løper ned på veien og blir mindre
+      const t = seg(e, .67, .92), te = eout(t);
+      x = lerp(Lp.x, E.x, te); y = lerp(Lp.y, E.y, te); w = lerp(Lw, E.w, te); away = true;
+      const st = Math.sin(now / 85); y -= Math.abs(st) * w * .12; rot = st * 7;
+    } else {                                       // snur seg mot deg der jakten starter
+      const t = seg(e, .92, 1); x = E.x; y = E.y; w = E.w; sx = Math.max(.05, Math.abs(1 - 2 * t)); away = t < .5; say = t > .5 ? 'Ta meg hvis du kan!' : '';
+    }
+    esc.style.cssText = `left:0;top:0;width:${w.toFixed(1)}px;height:${w.toFixed(1)}px;transform:translate(${(x - w / 2).toFixed(1)}px,${(y - w).toFixed(1)}px)`;
+    escFig.style.transform = `rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    escFig.classList.toggle('away', away);
+    if (say) escSay.textContent = say; escSay.style.opacity = say ? 1 : 0;
+    escSay.style.fontSize = w < 160 ? '13px' : '';
+    // engangseffekter (lyd og knust glass) når du blar nedover
+    if (e > .1 && !cracked) { cracked = true; crackAt(S.x, S.y - S.w * .45); shards(S.x, S.y - S.w * .45); sfx.play('boing', .7, .85); sfx.play('splat', .55, .6); }
+    if (e > .44 && !laughed) { laughed = true; sfx.play('laugh', .6); }
+    if (e > .62 && !turned) { turned = true; sfx.play('whoosh', .55); }
+  }
+  requestAnimationFrame(escapeFrame);
+  addEventListener('resize', () => { home = null; });
+  // klikk på figuren: siden blar rolig ned så du ser hele rømningen
+  let autoScroll = null;
+  main?.addEventListener('click', () => {
+    if (autoScroll) return;
+    const from = scrollY, to = rideEl.offsetTop + innerHeight * .1, dur = 3200, t0 = performance.now();
+    const stop = () => { autoScroll = null; ['wheel', 'touchstart', 'keydown'].forEach(ev => removeEventListener(ev, stop)); };
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+    const stepS = t => { if (!autoScroll) return; const u = Math.min(1, (t - t0) / dur);
+      scrollTo(0, from + (to - from) * (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)); if (u < 1) requestAnimationFrame(stepS); else stop(); };
+    autoScroll = requestAnimationFrame(stepS);
+  });
 
   // klikk hvor som helst: rød malingsklatt
   const NS = 'http://www.w3.org/2000/svg';
