@@ -156,7 +156,7 @@
   .word .ch{display:inline-block;transition:transform .25s cubic-bezier(.3,2,.4,1),color .2s;
             animation:slam .55s cubic-bezier(.2,1.6,.35,1) backwards;animation-delay:var(--d)}
   .crazy .ch{color:var(--paper)}
-  .crazy .ch.pop{color:var(--red)}
+  .crazy .ch.pop{color:var(--stone)}
   .fruit .ch{color:transparent;-webkit-text-stroke:.022em var(--stone)}
   .word .ch:hover{transform:translateY(-.09em) rotate(var(--r)) scale(1.06);color:var(--paper);-webkit-text-stroke-color:var(--paper)}
   @keyframes slam{0%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(2.4);opacity:0;filter:blur(10px)}
@@ -175,7 +175,7 @@
   .spray{position:absolute;left:-4%;bottom:-6%;width:62%;z-index:1;pointer-events:none}
   .spray path{fill:none;stroke:var(--stone);stroke-width:30;stroke-linecap:round;filter:url(#rough);
               stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 1.6s 1.5s cubic-bezier(.6,0,.3,1) forwards;opacity:.75}
-  .drops circle{fill:var(--red);transform-box:fill-box;transform-origin:center;animation:drop .45s cubic-bezier(.3,1.8,.4,1) backwards}
+  .drops circle{fill:none;stroke:var(--stone);stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:drop .45s cubic-bezier(.3,1.8,.4,1) backwards}
   @keyframes draw{to{stroke-dashoffset:0}}
   @keyframes drop{from{transform:scale(0)}}
 
@@ -821,7 +821,7 @@
     s.setAttribute('class', 'splat');
     const size = 150 + Math.random() * 220;
     s.style.cssText = `left:${e.pageX}px;top:${e.pageY}px;--s:${size}px;--rot:${Math.random() * 360}deg`;
-    const col = Math.random() < .55 ? '#EB2F33' : '#639CC5';
+    const col = Math.random() < .55 ? '#639CC5' : '#F4F1EA';
     const main = document.createElementNS(NS, 'path');
     main.setAttribute('d', blob(18, 42, .55)); main.setAttribute('fill', col); s.appendChild(main);
     for (let i = 0; i < 9; i++) {
